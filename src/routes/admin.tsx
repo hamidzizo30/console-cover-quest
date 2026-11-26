@@ -1373,7 +1373,7 @@ function AdminDashboardPage() {
                   <h2 className="font-display text-xl font-bold">Change your password</h2>
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Change the preinstalled Djamal / 0102 password before sharing the app widely.
+                  Change your password before sharing the app widely.
                 </p>
                 {passwordError && (
                   <div className="mt-4">

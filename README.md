@@ -9,7 +9,7 @@ The app is PWA-ready for [PWABuilder](https://www.pwabuilder.com/): it ships a w
 ### Admin side
 
 - `/` is the private admin sign-in page.
-- Preinstalled account: **Djamal / 0102**.
+- Preinstalled account: **Djamal / 0102** (documented here for the owner; it is not displayed on the sign-in screen).
 - Admins can create more username + password accounts from **Accounts**.
 - Admins can change their password, including the preinstalled one.
 - `/admin` has four sections:
@@ -93,12 +93,12 @@ npm test
 
 Routes:
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Admin sign-in |
-| `/admin` | Admin dashboard |
-| `/c/$catalogId` | Public QR catalog |
-| `/console/$id` | Legacy link; redirects instead of exposing an unfiltered catalog |
+| Route           | Purpose                                                          |
+| --------------- | ---------------------------------------------------------------- |
+| `/`             | Admin sign-in                                                    |
+| `/admin`        | Admin dashboard                                                  |
+| `/c/$catalogId` | Public QR catalog                                                |
+| `/console/$id`  | Legacy link; redirects instead of exposing an unfiltered catalog |
 
 ## Lovable
 

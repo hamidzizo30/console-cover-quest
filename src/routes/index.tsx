@@ -3,12 +3,7 @@ import { ArrowRight, Eye, EyeOff, LockKeyhole, QrCode, ShieldCheck, Sparkles } f
 import { useEffect, useState, type FormEvent } from "react";
 
 import { BrandLockup, Field, inputClass, StatusBanner } from "@/components/game-shelf";
-import {
-  authPassword,
-  PREINSTALLED_PASSWORD,
-  PREINSTALLED_USERNAME,
-  usernameToEmail,
-} from "@/lib/auth";
+import { authPassword, usernameToEmail } from "@/lib/auth";
 import {
   clearLocalSession,
   ensureLocalSeed,
@@ -62,7 +57,7 @@ function AdminLoginPage() {
   const navigate = useNavigate();
   const [setupMode, setSetupMode] = useState<SetupMode>("checking");
   const [setupNote, setSetupNote] = useState<string | null>(null);
-  const [username, setUsername] = useState("Djamal");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -91,9 +86,7 @@ function AdminLoginPage() {
       } catch (cause) {
         if (!alive) return;
         setSetupMode("local");
-        setSetupNote(
-          "Cloud setup is unavailable, so local preview mode is ready. Djamal / 0102 still works here.",
-        );
+        setSetupNote("Cloud setup is unavailable, so local preview mode is ready.");
       }
     };
     void prepare();
@@ -140,9 +133,7 @@ function AdminLoginPage() {
         } catch (cause) {
           if (!isBackendUnavailable(cause)) throw cause;
           setSetupMode("local");
-          setSetupNote(
-            "Cloud setup is unavailable, so local preview mode is ready. Djamal / 0102 still works here.",
-          );
+          setSetupNote("Cloud setup is unavailable, so local preview mode is ready.");
         }
       }
       await signInLocally(name, password);
@@ -151,13 +142,6 @@ function AdminLoginPage() {
     } finally {
       setBusy(false);
     }
-  }
-
-  function usePreinstalled() {
-    setUsername(PREINSTALLED_USERNAME);
-    setPassword(PREINSTALLED_PASSWORD);
-    setShowPassword(true);
-    setError(null);
   }
 
   return (
@@ -250,7 +234,7 @@ function AdminLoginPage() {
                     value={username}
                     onChange={(event) => setUsername(event.target.value)}
                     className={inputClass}
-                    placeholder="Djamal"
+                    placeholder="Enter your username"
                     required
                   />
                 </Field>
@@ -286,28 +270,6 @@ function AdminLoginPage() {
                   {!busy && <ArrowRight className="size-4" />}
                 </button>
               </form>
-
-              <div className="mt-5 rounded-2xl border border-dashed bg-background/60 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Preinstalled account
-                </p>
-                <div className="mt-2 flex items-center justify-between gap-3">
-                  <p className="font-mono text-sm font-semibold">
-                    {PREINSTALLED_USERNAME} <span className="text-muted-foreground">/</span>{" "}
-                    {PREINSTALLED_PASSWORD}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={usePreinstalled}
-                    className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold hover:bg-accent"
-                  >
-                    Use it
-                  </button>
-                </div>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  Create more admin accounts and change this password after signing in.
-                </p>
-              </div>
             </div>
             <p className="mt-5 text-center text-xs text-muted-foreground">
               Customers open a QR catalog link directly — they never see this sign-in screen.
