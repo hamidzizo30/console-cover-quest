@@ -1,14 +1,26 @@
-# Welcome to your Lovable project
+# Console Cover Quest
+
+create me games catalog optimized for mobile browsers using clean theme ui and clear visuals pre downloaded games covers with basic metadata like release year and catageorie of games and age ...etc this code help with games filter
+
+the page must be PS4 Ps5 PS3 ps2 and Xbox360 consider those as files ewach file contian it games
+
+lets start with only ps4 games list all games os ps4 =take the list from this website https://dlpsgame.com/category/ps4/
+
+for metadata use IGDB = https://pconsole-igdb.hamidzizo30.workers.dev
+
+client ID =pm46yf7yq3psbfugjxh949uvvwvcsg
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://console-cover-quest.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/3d4339ba-74b8-4588-b1f2-cd8662a4da6a).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +32,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
