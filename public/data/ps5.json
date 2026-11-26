@@ -1,0 +1,202 @@
+[
+  {
+    "title": "Astro's Playroom",
+    "year": 2020,
+    "genres": [
+      "Platform",
+      "Adventure"
+    ],
+    "age": 7,
+    "rating": 83
+  },
+  {
+    "title": "Demon's Souls",
+    "year": 2020,
+    "genres": [
+      "Action RPG",
+      "Adventure"
+    ],
+    "age": 18,
+    "rating": 92
+  },
+  {
+    "title": "Spider-Man: Miles Morales",
+    "year": 2020,
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "age": 16,
+    "rating": 85
+  },
+  {
+    "title": "Ratchet & Clank: Rift Apart",
+    "year": 2021,
+    "genres": [
+      "Platform",
+      "Shooter"
+    ],
+    "age": 12,
+    "rating": 89
+  },
+  {
+    "title": "Returnal",
+    "year": 2021,
+    "genres": [
+      "Shooter",
+      "Roguelike"
+    ],
+    "age": 16,
+    "rating": 86
+  },
+  {
+    "title": "Horizon Forbidden West",
+    "year": 2022,
+    "genres": [
+      "Action RPG",
+      "Adventure"
+    ],
+    "age": 16,
+    "rating": 88
+  },
+  {
+    "title": "Gran Turismo 7",
+    "year": 2022,
+    "genres": [
+      "Racing",
+      "Simulator"
+    ],
+    "age": 3,
+    "rating": 87
+  },
+  {
+    "title": "Elden Ring",
+    "year": 2022,
+    "genres": [
+      "Action RPG",
+      "Adventure"
+    ],
+    "age": 16,
+    "rating": 96
+  },
+  {
+    "title": "God of War Ragnarök",
+    "year": 2022,
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "age": 18,
+    "rating": 94
+  },
+  {
+    "title": "Hogwarts Legacy",
+    "year": 2023,
+    "genres": [
+      "Action RPG",
+      "Adventure"
+    ],
+    "age": 12,
+    "rating": 84
+  },
+  {
+    "title": "Final Fantasy XVI",
+    "year": 2023,
+    "genres": [
+      "Action RPG",
+      "Adventure"
+    ],
+    "age": 18,
+    "rating": 87
+  },
+  {
+    "title": "Spider-Man 2",
+    "year": 2023,
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "age": 16,
+    "rating": 90
+  },
+  {
+    "title": "Baldur's Gate 3",
+    "year": 2023,
+    "genres": [
+      "RPG",
+      "Strategy"
+    ],
+    "age": 18,
+    "rating": 96
+  },
+  {
+    "title": "Helldivers 2",
+    "year": 2024,
+    "genres": [
+      "Shooter",
+      "Co-op"
+    ],
+    "age": 16,
+    "rating": 82
+  },
+  {
+    "title": "Final Fantasy VII Rebirth",
+    "year": 2024,
+    "genres": [
+      "Action RPG",
+      "Adventure"
+    ],
+    "age": 12,
+    "rating": 92
+  },
+  {
+    "title": "Stellar Blade",
+    "year": 2024,
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "age": 18,
+    "rating": 82
+  },
+  {
+    "title": "Astro Bot",
+    "year": 2024,
+    "genres": [
+      "Platform",
+      "Adventure"
+    ],
+    "age": 7,
+    "rating": 94
+  },
+  {
+    "title": "Black Myth: Wukong",
+    "year": 2024,
+    "genres": [
+      "Action RPG",
+      "Adventure"
+    ],
+    "age": 16,
+    "rating": 82
+  },
+  {
+    "title": "Kingdom Come: Deliverance II",
+    "year": 2025,
+    "genres": [
+      "RPG",
+      "Adventure"
+    ],
+    "age": 18,
+    "rating": 88
+  },
+  {
+    "title": "Monster Hunter Wilds",
+    "year": 2025,
+    "genres": [
+      "Action RPG",
+      "Adventure"
+    ],
+    "age": 12,
+    "rating": 89
+  }
+]

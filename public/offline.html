@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#33449f" />
+    <title>Game Shelf — Offline</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #f8fafc;
+        color: #172033;
+        padding: 24px;
+      }
+      main {
+        max-width: 30rem;
+        text-align: center;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        padding: 36px 28px;
+        box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+      }
+      .logo {
+        width: 84px;
+        height: 84px;
+        border-radius: 20px;
+        margin: 0 auto 20px;
+        display: block;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin: 0 0 8px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        color: #64748b;
+        line-height: 1.6;
+        margin: 0 0 22px;
+      }
+      button {
+        border: 0;
+        border-radius: 999px;
+        background: #33449f;
+        color: white;
+        font-weight: 700;
+        padding: 12px 22px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="/icons/icon-192.png" alt="Game Shelf" />
+      <h1>You're offline</h1>
+      <p>
+        Your saved game libraries are available offline. Scanning a QR code or sending a request
+        needs an internet connection.
+      </p>
+      <button onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>
