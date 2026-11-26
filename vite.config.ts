@@ -10,6 +10,13 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Arena's live preview is served from a generated *.e2b.app host. Let Vite
+  // accept that proxied host as well as localhost; this affects `vite dev` only.
+  vite: {
+    server: {
+      allowedHosts: true,
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

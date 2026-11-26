@@ -8,6 +8,8 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+# The repository uses bun.lock; npm's lockfile is a local install artifact.
+package-lock.json
 dist
 dist-ssr
 .output

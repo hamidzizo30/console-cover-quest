@@ -8,15 +8,62 @@ export type Game = {
   summary?: string;
 };
 
-export const CONSOLES = [
-  { id: "ps5", name: "PS5", maker: "PlayStation", ready: false },
-  { id: "ps4", name: "PS4", maker: "PlayStation", ready: true },
-  { id: "ps3", name: "PS3", maker: "PlayStation", ready: false },
-  { id: "ps2", name: "PS2", maker: "PlayStation", ready: false },
-  { id: "xbox360", name: "Xbox 360", maker: "Xbox", ready: false },
-] as const;
+export const CONSOLE_IDS = ["ps5", "ps4", "ps3", "ps2", "xbox360"] as const;
+export type ConsoleId = (typeof CONSOLE_IDS)[number];
 
-export type ConsoleId = (typeof CONSOLES)[number]["id"];
+export type ConsoleDefinition = {
+  id: ConsoleId;
+  name: string;
+  maker: string;
+  ready: boolean;
+  accent: string;
+};
+
+export const CONSOLES: readonly ConsoleDefinition[] = [
+  {
+    id: "ps5",
+    name: "PS5",
+    maker: "PlayStation",
+    ready: true,
+    accent: "from-blue-500/20 to-indigo-500/10",
+  },
+  {
+    id: "ps4",
+    name: "PS4",
+    maker: "PlayStation",
+    ready: true,
+    accent: "from-indigo-500/20 to-sky-500/10",
+  },
+  {
+    id: "ps3",
+    name: "PS3",
+    maker: "PlayStation",
+    ready: true,
+    accent: "from-violet-500/20 to-blue-500/10",
+  },
+  {
+    id: "ps2",
+    name: "PS2",
+    maker: "PlayStation",
+    ready: true,
+    accent: "from-slate-500/20 to-indigo-500/10",
+  },
+  {
+    id: "xbox360",
+    name: "Xbox 360",
+    maker: "Xbox",
+    ready: true,
+    accent: "from-emerald-500/20 to-lime-500/10",
+  },
+];
+
+export function isConsoleId(value: string): value is ConsoleId {
+  return (CONSOLE_IDS as readonly string[]).includes(value);
+}
+
+export function getConsole(id: string): ConsoleDefinition | undefined {
+  return CONSOLES.find((console) => console.id === id);
+}
 
 export const coverUrl = (id: string, size: "t_cover_big" | "t_cover_big_2x" = "t_cover_big") =>
   `https://images.igdb.com/igdb/image/upload/${size}/${id}.jpg`;
@@ -47,4 +94,35 @@ export function filterGames(games: Game[], f: Filters): Game[] {
           : a.title.localeCompare(b.title),
   );
   return out;
+}
+
+export function availableGames(games: Game[], hidden: ReadonlySet<string>): Game[] {
+  return games.filter((game) => !hidden.has(game.title));
+}
+
+export function chunk<T>(items: readonly T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+}
+
+export function formatDateTime(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  const today = new Date();
+  const sameDay =
+    date.getFullYear() === today.getFullYear() &&
+    date.getMonth() === today.getMonth() &&
+    date.getDate() === today.getDate();
+  const time = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(
+    date,
+  );
+  if (sameDay) return `Today at ${time}`;
+  return new Intl.DateTimeFormat(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
 }
