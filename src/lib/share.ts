@@ -1,3 +1,4 @@
+import { BASE_PATH } from "./base";
 import { CONSOLE_IDS, isConsoleId, type ConsoleId, type Game } from "./consoles";
 import { stableId } from "./crypto";
 import { emptyHiddenMap, type HiddenMap } from "./game-data";
@@ -194,9 +195,32 @@ export function hiddenMapFromShare(
   return hidden;
 }
 
-export function shareUrl(origin: string, catalogId: string, shareParam?: string): string {
-  const url = new URL(`/c/${encodeURIComponent(catalogId)}`, origin);
-  if (shareParam) url.searchParams.set("share", shareParam);
-  else url.searchParams.set("source", "qr");
+export function shareUrlForBase(
+  origin: string,
+  basePath: string,
+  catalogId: string,
+  shareParam?: string,
+): string {
+  const normalizedBase = basePath.endsWith("/") ? basePath : `${basePath}/`;
+  const params = new URLSearchParams();
+  if (shareParam) params.set("share", shareParam);
+  else params.set("source", "qr");
+  const path = `/c/${encodeURIComponent(catalogId)}`;
+
+  if (normalizedBase === "/") {
+    const url = new URL(path, origin);
+    url.search = params.toString();
+    return url.toString();
+  }
+
+  // Hash history stores the route (including the router basepath) after "#".
+  // The browser stays on the static Pages index.html shell.
+  const url = new URL(normalizedBase, origin);
+  url.search = "";
+  url.hash = `${normalizedBase.replace(/\/$/, "")}${path}?${params.toString()}`;
   return url.toString();
+}
+
+export function shareUrl(origin: string, catalogId: string, shareParam?: string): string {
+  return shareUrlForBase(origin, BASE_PATH, catalogId, shareParam);
 }

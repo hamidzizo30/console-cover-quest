@@ -4,6 +4,16 @@ A mobile-first console game catalog with an admin “before page”, per-admin Q
 
 The app is PWA-ready for [PWABuilder](https://www.pwabuilder.com/): it ships a web app manifest, app icons, and a production service worker that caches the app shell and static game libraries.
 
+## Live app / PWABuilder URL
+
+Use this stable HTTPS URL, which is also set as the GitHub repository homepage:
+
+**https://game-catalog-eight-inky.vercel.app/**
+
+PWABuilder manifest: `https://game-catalog-eight-inky.vercel.app/manifest.webmanifest`
+
+A static GitHub Pages build is committed in `docs/`; regenerate it with `npm run build:pages`. The repository owner can publish it at `https://hamidzizo30.github.io/console-cover-quest/` by enabling GitHub Pages for the `docs/` folder (or by installing the example workflow in `.github/deploy-pages.example.yml`). The GitHub App token used by this session cannot toggle Pages or push workflow files, so the Vercel URL above is the live link to use now.
+
 ## What was built
 
 ### Admin side
@@ -70,12 +80,11 @@ The service worker registers only in production builds. It precaches the app she
 
 To package with PWABuilder:
 
-1. Push this branch to GitHub and deploy it to a public **HTTPS** URL (Lovable Cloud, Cloudflare, or another host that supports this TanStack Start build).
-2. Open PWABuilder and enter that deployed URL.
-3. Review the detected manifest/icons and generate the desired package.
-4. Generate QR codes from the deployed origin so scanned links open the same public app URL.
+1. Open PWABuilder and enter `https://game-catalog-eight-inky.vercel.app/`.
+2. Review the detected manifest/icons and generate the desired package.
+3. Generate QR codes from that same deployed origin so scanned links open the public app URL.
 
-A GitHub repository alone is not a PWA URL; PWABuilder needs the deployed HTTPS site.
+A GitHub repository alone is not a PWA URL; PWABuilder needs the deployed HTTPS site. The GitHub Pages build in `docs/` uses hash routing and relative manifest/service-worker paths, so it also works under the `/console-cover-quest/` subpath once Pages is enabled.
 
 ## Game data
 
@@ -104,6 +113,8 @@ Routes:
 
 This project was originally created with [Lovable](https://lovable.dev).
 
-**Live app**: https://console-cover-quest.lovable.app
+**Legacy Lovable prototype**: https://console-cover-quest.lovable.app
+
+**Live app**: https://game-catalog-eight-inky.vercel.app/
 
 Continue in the [Lovable editor](https://lovable.dev/projects/3d4339ba-74b8-4588-b1f2-cd8662a4da6a) if desired. Commits pushed to the connected branch sync back into Lovable.

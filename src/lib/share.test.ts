@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import type { ConsoleId, Game } from "./consoles";
 import { emptyHiddenMap } from "./game-data";
-import { buildShareParam, hiddenMapFromShare, parseShareParam, shareUrl } from "./share";
+import {
+  buildShareParam,
+  hiddenMapFromShare,
+  parseShareParam,
+  shareUrl,
+  shareUrlForBase,
+} from "./share";
 
 const sampleGames: Game[] = [
   { title: "Alpha", year: 2015, genres: ["Shooter"] },
@@ -45,6 +51,20 @@ describe("QR share payload", () => {
 
     const url = shareUrl("https://example.com", "local-catalog", param);
     expect(url.startsWith("https://example.com/c/local-catalog?share=")).toBe(true);
+    expect(url).not.toContain("/admin");
+    expect(url).not.toContain("login");
+  });
+
+  it("builds a hash-history QR link for a GitHub Pages subpath", () => {
+    const url = shareUrlForBase(
+      "https://hamidzizo30.github.io",
+      "/console-cover-quest/",
+      "local-catalog",
+      "ABC123",
+    );
+    expect(url).toBe(
+      "https://hamidzizo30.github.io/console-cover-quest/#/console-cover-quest/c/local-catalog?share=ABC123",
+    );
     expect(url).not.toContain("/admin");
     expect(url).not.toContain("login");
   });

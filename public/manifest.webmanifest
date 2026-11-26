@@ -1,12 +1,12 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Game Shelf — Console Cover Quest",
   "short_name": "Game Shelf",
   "description": "Browse a console game shelf, pick the games you want, and send a request to the shop admin.",
   "lang": "en",
   "dir": "ltr",
-  "start_url": "/?source=pwa",
-  "scope": "/",
+  "start_url": "./?source=pwa",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
@@ -16,25 +16,25 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/maskable-512.png",
+      "src": "icons/maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icons/favicon-64.png",
+      "src": "icons/favicon-64.png",
       "sizes": "64x64",
       "type": "image/png",
       "purpose": "any"
@@ -45,8 +45,8 @@
       "name": "Admin sign in",
       "short_name": "Admin",
       "description": "Manage games, QR codes and requests",
-      "url": "/",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "url": "./",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

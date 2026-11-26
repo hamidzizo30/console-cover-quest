@@ -1,0 +1,45 @@
+# Example workflow. Copy this file to .github/workflows/deploy-pages.yml with
+# an account/token that has the GitHub `workflows` permission to activate it.
+name: Deploy static app to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - arena/f6d007a0-console-cover-quest
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Creates/enables the Pages site on the first deployment when the
+          # workflow token is allowed to manage Pages.
+          enablement: true
+
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

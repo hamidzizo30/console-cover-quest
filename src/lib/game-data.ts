@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { publicUrl } from "./base";
 import { CONSOLE_IDS, type ConsoleId, type Game, isConsoleId } from "./consoles";
 import type { HiddenMap } from "./types";
 
@@ -28,7 +29,7 @@ export function loadGames(consoleId: ConsoleId): Promise<Game[]> {
   if (typeof window === "undefined") return Promise.resolve([]);
   const existing = gamePromises.get(consoleId);
   if (existing) return existing;
-  const promise = fetch(`/data/${consoleId}.json`)
+  const promise = fetch(publicUrl(`data/${consoleId}.json`))
     .then((response) => {
       if (!response.ok) throw new Error(`Could not load the ${consoleId.toUpperCase()} library`);
       return response.json() as Promise<unknown>;

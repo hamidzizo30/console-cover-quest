@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 
 import { BrandLockup, Field, inputClass, StatusBanner } from "@/components/game-shelf";
 import { authPassword, usernameToEmail } from "@/lib/auth";
+import { isStaticPages } from "@/lib/base";
 import {
   clearLocalSession,
   ensureLocalSeed,
@@ -70,6 +71,14 @@ function AdminLoginPage() {
       await ensureLocalSeed();
       if (!alive) return;
       setHasLocalSession(Boolean(getLocalSession()));
+      // A static GitHub Pages build has no TanStack server functions. Start in
+      // local mode immediately instead of probing a backend that cannot exist.
+      if (isStaticPages()) {
+        window.localStorage.setItem(LOCAL_MODE_KEY, "local");
+        setSetupMode("local");
+        setSetupNote(null);
+        return;
+      }
       try {
         const { data } = await supabase.auth.getSession();
         if (data.session && alive) {

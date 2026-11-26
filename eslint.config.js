@@ -10,7 +10,11 @@ export default tseslint.config(
     // Lovable-managed/generated files are kept byte-for-byte as delivered.
     ignores: [
       "dist",
+      "docs",
       ".output",
+      ".pages-build",
+      ".nitro",
+      ".tanstack/**",
       ".vinxi",
       ".oj-cache",
       "src/integrations/supabase/**",

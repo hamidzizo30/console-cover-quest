@@ -44,6 +44,7 @@ import {
   StatusBanner,
 } from "@/components/game-shelf";
 import { authPassword } from "@/lib/auth";
+import { isStaticPages, publicUrl } from "@/lib/base";
 import {
   chunk,
   CONSOLES,
@@ -193,8 +194,8 @@ function showBrowserNotification(request: AdminRequest): void {
   try {
     new Notification(requestHeadline(request), {
       body: `${requestBody(request)} · ${request.customerPhone}`,
-      icon: "/icons/icon-192.png",
-      badge: "/icons/icon-192.png",
+      icon: publicUrl("icons/icon-192.png"),
+      badge: publicUrl("icons/icon-192.png"),
       tag: `game-shelf-${request.id}`,
     });
   } catch {
@@ -322,15 +323,21 @@ function AdminDashboardPage() {
   useEffect(() => {
     let alive = true;
     const initialize = async () => {
+      const staticPages = isStaticPages();
       const storedMode =
         typeof window === "undefined" ? null : window.localStorage.getItem(LOCAL_MODE_KEY);
-      if (storedMode === "local" || getLocalSession()) {
+      if (staticPages && typeof window !== "undefined") {
+        window.localStorage.setItem(LOCAL_MODE_KEY, "local");
+      }
+      if (staticPages || storedMode === "local" || getLocalSession()) {
         await ensureLocalSeed();
         const local = localDashboard();
         if (local && alive) {
           setData(local);
           setNotice(
-            "Local preview mode: data is saved on this device. Cloud sync activates automatically when the backend is configured.",
+            staticPages
+              ? "GitHub Pages local mode: data is saved on this device. Connect a backend on a full-stack host for cross-device cloud sync."
+              : "Local preview mode: data is saved on this device. Cloud sync activates automatically when the backend is configured.",
           );
           return;
         }

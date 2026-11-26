@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 
+import { browserQueryParam } from "@/lib/base";
 import {
   BrandLockup,
   CartBar,
@@ -224,7 +225,7 @@ function SharedCatalogPage() {
         const games = await loadAllGames();
         if (!alive) return;
         setGamesByConsole(games);
-        const shareParam = new URLSearchParams(window.location.search).get("share");
+        const shareParam = browserQueryParam("share");
         if (shareParam) {
           const payload = parseShareParam(shareParam);
           if (payload.c !== catalogId)

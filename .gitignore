@@ -13,6 +13,7 @@ package-lock.json
 dist
 dist-ssr
 .output
+.pages-build
 .vinxi
 .tanstack/**
 .nitro

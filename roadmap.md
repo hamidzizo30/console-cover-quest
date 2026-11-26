@@ -7,4 +7,5 @@
 - [x] Add the web app manifest, icons, offline page, and service worker for PWABuilder.
 - [x] Add a local preview fallback so the full flow remains usable before cloud secrets are configured.
 - [x] Test share payloads, local accounts, routing, request rules, admin access, QR browsing, checkout, lint, and the production build.
-- [x] Push the finished changes to the current GitHub branch; PWABuilder packaging uses the deployed HTTPS URL.
+- [x] Push the finished changes to the current GitHub branch; PWABuilder packaging uses the stable deployed HTTPS URL `https://game-catalog-eight-inky.vercel.app/`.
+- [x] Commit a static GitHub Pages build in `docs/` with hash routing and a deployment workflow example.

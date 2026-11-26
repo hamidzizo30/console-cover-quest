@@ -1,20 +1,26 @@
 /* Game Shelf service worker: offline app shell + static game libraries only.
+ * Paths are resolved against the registration scope so the same file works at
+ * a domain root or under a GitHub Pages project subpath.
  * Auth, server functions, QR share payloads and request submissions always use the network.
  */
-const CACHE_NAME = "game-shelf-v3";
+const CACHE_NAME = "game-shelf-v4";
+const SCOPE_URL = new URL(self.registration.scope);
+const SCOPE_PATH = SCOPE_URL.pathname;
+const scopeUrl = (path) => new URL(path, SCOPE_URL).toString();
+const OFFLINE_URL = scopeUrl("offline.html");
 const PRECACHE = [
-  "/",
-  "/offline.html",
-  "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/maskable-512.png",
-  "/data/ps5.json",
-  "/data/ps4.json",
-  "/data/ps3.json",
-  "/data/ps2.json",
-  "/data/xbox360.json",
-];
+  "",
+  "offline.html",
+  "manifest.webmanifest",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/maskable-512.png",
+  "data/ps5.json",
+  "data/ps4.json",
+  "data/ps3.json",
+  "data/ps2.json",
+  "data/xbox360.json",
+].map(scopeUrl);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -36,35 +42,44 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function localPath(url) {
+  return url.pathname.startsWith(SCOPE_PATH) ? url.pathname.slice(SCOPE_PATH.length) : "";
+}
+
 function shouldBypass(url) {
+  const path = localPath(url);
   return (
-    url.pathname.startsWith("/_") ||
-    url.pathname.startsWith("/api/") ||
-    url.pathname.startsWith("/auth/") ||
-    url.pathname.startsWith("/rest/") ||
-    url.pathname.startsWith("/realtime/") ||
-    url.pathname.startsWith("/storage/") ||
-    url.pathname.includes("serverFn") ||
+    path.startsWith("_") ||
+    path.startsWith("api/") ||
+    path.startsWith("auth/") ||
+    path.startsWith("rest/") ||
+    path.startsWith("realtime/") ||
+    path.startsWith("storage/") ||
+    path.includes("serverFn") ||
     url.searchParams.has("share") ||
     url.searchParams.has("_serverFn") ||
-    url.searchParams.has("data")
+    url.searchParams.has("data") ||
+    url.hash.includes("share=") ||
+    url.hash.includes("_serverFn")
   );
 }
 
-function isStaticAsset(pathname) {
+function isStaticAsset(url) {
+  const path = localPath(url);
   return (
-    pathname.startsWith("/assets/") ||
-    pathname.startsWith("/icons/") ||
-    pathname.startsWith("/build/") ||
-    pathname.endsWith(".js") ||
-    pathname.endsWith(".css") ||
-    pathname.endsWith(".png") ||
-    pathname.endsWith(".jpg") ||
-    pathname.endsWith(".jpeg") ||
-    pathname.endsWith(".svg") ||
-    pathname.endsWith(".webp") ||
-    pathname.endsWith(".woff2") ||
-    pathname.endsWith(".ico")
+    path.startsWith("assets/") ||
+    path.startsWith("icons/") ||
+    path.startsWith("build/") ||
+    path.endsWith(".js") ||
+    path.endsWith(".css") ||
+    path.endsWith(".png") ||
+    path.endsWith(".jpg") ||
+    path.endsWith(".jpeg") ||
+    path.endsWith(".svg") ||
+    path.endsWith(".webp") ||
+    path.endsWith(".woff2") ||
+    path.endsWith(".ico") ||
+    path.endsWith(".webmanifest")
   );
 }
 
@@ -104,7 +119,7 @@ function networkFirst(event) {
       } catch {
         return (
           (await cache.match(event.request)) ??
-          (await cache.match("/offline.html")) ??
+          (await cache.match(OFFLINE_URL)) ??
           new Response("Offline", { status: 503, headers: { "Content-Type": "text/plain" } })
         );
       }
@@ -116,13 +131,14 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || shouldBypass(url)) return;
+  if (url.origin !== SCOPE_URL.origin || !url.pathname.startsWith(SCOPE_PATH) || shouldBypass(url))
+    return;
 
-  if (url.pathname.startsWith("/data/")) {
+  if (localPath(url).startsWith("data/")) {
     event.respondWith(cacheFirst(request));
     return;
   }
-  if (isStaticAsset(url.pathname)) {
+  if (isStaticAsset(url)) {
     staleWhileRevalidate(event);
     return;
   }
