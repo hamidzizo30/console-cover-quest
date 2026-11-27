@@ -18,6 +18,7 @@ import {
   RefreshCcw,
   Search,
   ShieldCheck,
+  ScanLine,
   Smartphone,
   UserPlus,
   Users,
@@ -33,6 +34,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { RequestScanner } from "@/components/request-scanner";
 import {
   BrandLockup,
   Chip,
@@ -122,7 +124,7 @@ export const Route = createFileRoute("/admin")({
 });
 
 type Mode = "cloud" | "local";
-type Tab = "library" | "qr" | "requests" | "admins";
+type Tab = "library" | "qr" | "scan" | "requests" | "admins";
 
 type DashboardData = {
   mode: Mode;
@@ -814,6 +816,12 @@ function AdminDashboardPage() {
             label="QR code"
           />
           <TabButton
+            active={tab === "scan"}
+            onClick={() => setTab("scan")}
+            icon={<ScanLine className="size-4" />}
+            label="Scan request"
+          />
+          <TabButton
             active={tab === "requests"}
             onClick={() => setTab("requests")}
             icon={<Bell className="size-4" />}
@@ -840,8 +848,8 @@ function AdminDashboardPage() {
                 {data.catalog.title}
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-primary-foreground/80">
-                Turn off games you don't have, share your QR code, and get a dated request alert
-                when a customer sends their game list.
+                Turn off games you don't have, share your catalog QR, then scan each customer’s
+                request QR to save their name, phone and game list.
               </p>
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
@@ -1182,13 +1190,34 @@ function AdminDashboardPage() {
                     PS5, PS4, PS3, PS2 and Xbox 360 folders.
                   </li>
                   <li>
-                    <strong className="text-foreground">3. Receive alerts</strong> with the day,
-                    time, customer name, phone and selected games.
+                    <strong className="text-foreground">3. Scan each request</strong> in the Scan
+                    request tab to save the customer’s details and selected games.
                   </li>
                 </ol>
               </div>
             </div>
           </section>
+        )}
+
+        {tab === "scan" && (
+          <RequestScanner
+            catalogId={data.catalog.id}
+            mode={data.mode}
+            onSaved={(request) => {
+              setData((current) =>
+                current
+                  ? {
+                      ...current,
+                      requests: current.requests.some((item) => item.id === request.id)
+                        ? current.requests
+                        : [request, ...current.requests],
+                    }
+                  : current,
+              );
+              setToast(request);
+              setNotice("Customer request scanned and saved on this phone.");
+            }}
+          />
         )}
 
         {tab === "requests" && (
@@ -1197,9 +1226,8 @@ function AdminDashboardPage() {
               <div>
                 <h2 className="font-display text-xl font-bold">Customer requests</h2>
                 <p className="text-sm text-muted-foreground">
-                  {data.mode === "cloud"
-                    ? "New requests appear automatically with date, time, name, phone and game names."
-                    : "Local preview shows requests made on this device. Add an SMS number in the QR tab for other devices."}
+                  Scanned customer requests stay here with their date, time, name, phone and game
+                  names.
                 </p>
               </div>
               <button
@@ -1221,7 +1249,7 @@ function AdminDashboardPage() {
             {data.requests.length === 0 ? (
               <EmptyState
                 title="No requests yet"
-                description="When a customer selects games and sends their name and phone number, the request will appear here."
+                description="Scan a customer’s request QR code and their name, phone number and selected games will appear here."
                 icon={<Bell className="size-6" />}
               />
             ) : (
@@ -1467,7 +1495,7 @@ function AdminDashboardPage() {
       </main>
 
       {toast && (
-        <div className="fixed inset-x-4 top-20 z-40 mx-auto max-w-md sm:left-auto sm:right-6 sm:mx-0">
+        <div className="fixed inset-x-4 bottom-4 z-40 mx-auto max-w-md sm:bottom-6 sm:left-auto sm:right-6 sm:mx-0">
           <div className="rounded-3xl border bg-card p-4 shadow-2xl">
             <div className="flex items-start gap-3">
               <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground">

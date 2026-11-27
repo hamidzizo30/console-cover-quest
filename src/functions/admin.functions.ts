@@ -432,3 +432,97 @@ export const markRequestRead = createServerFn({ method: "POST" })
     throwIfError(error, "Could not mark the request as read");
     return { ok: true };
   });
+
+const scannedRequestSchema = z.object({
+  catalogId: z.string().uuid(),
+  requestId: z.string().uuid(),
+  customerName: z.string().trim().min(2).max(100),
+  customerPhone: z.string().trim().min(5).max(30).regex(/^[0-9+() .-]+$/),
+  createdAt: z.string().datetime({ offset: true }),
+  items: z
+    .array(
+      z.object({
+        consoleId: z.enum(CONSOLE_IDS),
+        gameTitle: z.string().trim().min(1).max(250),
+      }),
+    )
+    .min(1)
+    .max(50),
+});
+
+export const saveScannedRequest = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator(scannedRequestSchema)
+  .handler(async ({ data, context }): Promise<AdminRequest> => {
+    const admin = await getAdminClient();
+    const userId = context.userId;
+    if (!userId) throw new Error("Please sign in again");
+    await requireAdmin(admin, userId);
+
+    const { data: catalog, error: catalogError } = await admin
+      .from("shared_catalogs")
+      .select("id")
+      .eq("id", data.catalogId)
+      .eq("owner_id", userId)
+      .maybeSingle();
+    throwIfError(catalogError, "Could not verify your catalog");
+    if (!catalog) throw new Error("This request belongs to a different admin catalog");
+
+    const { data: existing, error: existingError } = await admin
+      .from("game_requests")
+      .select("id")
+      .eq("id", data.requestId)
+      .maybeSingle();
+    throwIfError(existingError, "Could not check the scanned request");
+    if (existing) throw new Error("This request was already scanned and saved");
+
+    const titles = [...new Set(data.items.map((item) => item.gameTitle))];
+    const { data: exclusions, error: exclusionError } = await admin
+      .from("game_exclusions")
+      .select("console_id,game_key")
+      .eq("owner_id", userId)
+      .in("game_key", titles);
+    throwIfError(exclusionError, "Could not verify game availability");
+    const unavailable = data.items.some((item) =>
+      (exclusions ?? []).some(
+        (entry) => entry.console_id === item.consoleId && entry.game_key === item.gameTitle,
+      ),
+    );
+    if (unavailable) throw new Error("A selected game is no longer available");
+
+    const { error: requestError } = await admin.from("game_requests").insert({
+      id: data.requestId,
+      catalog_id: data.catalogId,
+      customer_name: data.customerName,
+      customer_phone: data.customerPhone,
+      created_at: data.createdAt,
+      status: "new",
+    });
+    if (requestError) {
+      if (/duplicate|unique/i.test(requestError.message)) {
+        throw new Error("This request was already scanned and saved");
+      }
+      throw new Error(requestError.message || "Could not save the scanned request");
+    }
+
+    const { error: itemsError } = await admin.from("request_items").insert(
+      data.items.map((item) => ({
+        request_id: data.requestId,
+        console_id: item.consoleId,
+        game_title: item.gameTitle,
+      })),
+    );
+    if (itemsError) {
+      await admin.from("game_requests").delete().eq("id", data.requestId);
+      throw new Error(itemsError.message || "Could not save the selected games");
+    }
+
+    return {
+      id: data.requestId,
+      customerName: data.customerName,
+      customerPhone: data.customerPhone,
+      createdAt: data.createdAt,
+      status: "new",
+      items: data.items,
+    };
+  });

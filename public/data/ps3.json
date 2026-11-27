@@ -7,7 +7,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 85
+    "rating": 85,
+    "cover": "co1tp7"
   },
   {
     "title": "Metal Gear Solid 4",
@@ -17,7 +18,8 @@
       "Stealth"
     ],
     "age": 18,
-    "rating": 93
+    "rating": 93,
+    "cover": "co5eju"
   },
   {
     "title": "LittleBigPlanet",
@@ -27,7 +29,8 @@
       "Puzzle"
     ],
     "age": 7,
-    "rating": 95
+    "rating": 95,
+    "cover": "co4p0f"
   },
   {
     "title": "Grand Theft Auto IV",
@@ -37,7 +40,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 90
+    "rating": 90,
+    "cover": "co2lbv"
   },
   {
     "title": "Killzone 2",
@@ -46,7 +50,8 @@
       "Shooter"
     ],
     "age": 18,
-    "rating": 84
+    "rating": 84,
+    "cover": "co3j9z"
   },
   {
     "title": "Uncharted 2: Among Thieves",
@@ -56,7 +61,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 96
+    "rating": 96,
+    "cover": "co1tnb"
   },
   {
     "title": "God of War III",
@@ -66,7 +72,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 92
+    "rating": 92,
+    "cover": "co3koi"
   },
   {
     "title": "Red Dead Redemption",
@@ -76,7 +83,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 95
+    "rating": 95,
+    "cover": "co2lcv"
   },
   {
     "title": "Gran Turismo 5",
@@ -86,7 +94,8 @@
       "Simulator"
     ],
     "age": 3,
-    "rating": 84
+    "rating": 84,
+    "cover": "co20bm"
   },
   {
     "title": "Batman: Arkham City",
@@ -96,7 +105,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 94
+    "rating": 94,
+    "cover": "co1voh"
   },
   {
     "title": "Uncharted 3: Drake's Deception",
@@ -106,7 +116,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 91
+    "rating": 91,
+    "cover": "co1tp8"
   },
   {
     "title": "The Elder Scrolls V: Skyrim",
@@ -116,7 +127,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 94
+    "rating": 94,
+    "cover": "cocs1l"
   },
   {
     "title": "Journey",
@@ -126,7 +138,8 @@
       "Indie"
     ],
     "age": 7,
-    "rating": 92
+    "rating": 92,
+    "cover": "co8fu9"
   },
   {
     "title": "The Last of Us",
@@ -136,7 +149,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 95
+    "rating": 95,
+    "cover": "co1r7f"
   },
   {
     "title": "Grand Theft Auto V",
@@ -146,7 +160,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 97
+    "rating": 97,
+    "cover": "co9751"
   },
   {
     "title": "Beyond: Two Souls",
@@ -156,7 +171,8 @@
       "Interactive Drama"
     ],
     "age": 16,
-    "rating": 72
+    "rating": 72,
+    "cover": "co8r4w"
   },
   {
     "title": "The Walking Dead",
@@ -166,7 +182,8 @@
       "Indie"
     ],
     "age": 18,
-    "rating": 89
+    "rating": 89,
+    "cover": "co2j1g"
   },
   {
     "title": "BioShock Infinite",
@@ -176,7 +193,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 94
+    "rating": 94,
+    "cover": "co2n12"
   },
   {
     "title": "Dark Souls II",
@@ -186,7 +204,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 87
+    "rating": 87,
+    "cover": "cobysr"
   },
   {
     "title": "Persona 5",
@@ -196,6 +215,7 @@
       "Strategy"
     ],
     "age": 12,
-    "rating": 93
+    "rating": 93,
+    "cover": "co1r76"
   }
 ]

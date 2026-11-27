@@ -7,7 +7,8 @@
       "Adventure"
     ],
     "age": 12,
-    "rating": 72
+    "rating": 72,
+    "cover": "co1v8t"
   },
   {
     "title": "Perfect Dark Zero",
@@ -16,7 +17,8 @@
       "Shooter"
     ],
     "age": 16,
-    "rating": 75
+    "rating": 75,
+    "cover": "co2dqm"
   },
   {
     "title": "The Elder Scrolls IV: Oblivion",
@@ -26,7 +28,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 88
+    "rating": 88,
+    "cover": "co8fpz"
   },
   {
     "title": "Gears of War",
@@ -36,7 +39,8 @@
       "Co-op"
     ],
     "age": 18,
-    "rating": 94
+    "rating": 94,
+    "cover": "co8rkr"
   },
   {
     "title": "Halo 3",
@@ -45,7 +49,8 @@
       "Shooter"
     ],
     "age": 16,
-    "rating": 94
+    "rating": 94,
+    "cover": "co1xhc"
   },
   {
     "title": "Mass Effect",
@@ -55,7 +60,8 @@
       "Shooter"
     ],
     "age": 16,
-    "rating": 91
+    "rating": 91,
+    "cover": "co1x7o"
   },
   {
     "title": "Forza Motorsport 2",
@@ -65,7 +71,8 @@
       "Simulator"
     ],
     "age": 3,
-    "rating": 86
+    "rating": 86,
+    "cover": "co39yh"
   },
   {
     "title": "BioShock",
@@ -75,7 +82,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 94
+    "rating": 94,
+    "cover": "co54xg"
   },
   {
     "title": "Grand Theft Auto IV",
@@ -85,7 +93,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 90
+    "rating": 90,
+    "cover": "co2lbv"
   },
   {
     "title": "Fable II",
@@ -95,7 +104,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 85
+    "rating": 85,
+    "cover": "co1y2h"
   },
   {
     "title": "Left 4 Dead",
@@ -105,7 +115,8 @@
       "Co-op"
     ],
     "age": 18,
-    "rating": 89
+    "rating": 89,
+    "cover": "co1qrm"
   },
   {
     "title": "Forza Motorsport 3",
@@ -115,7 +126,8 @@
       "Simulator"
     ],
     "age": 3,
-    "rating": 92
+    "rating": 92,
+    "cover": "co91qf"
   },
   {
     "title": "Mass Effect 2",
@@ -125,7 +137,8 @@
       "Shooter"
     ],
     "age": 16,
-    "rating": 96
+    "rating": 96,
+    "cover": "co20ac"
   },
   {
     "title": "Red Dead Redemption",
@@ -135,7 +148,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 95
+    "rating": 95,
+    "cover": "co2lcv"
   },
   {
     "title": "Alan Wake",
@@ -145,7 +159,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 83
+    "rating": 83,
+    "cover": "co2dft"
   },
   {
     "title": "Gears of War 3",
@@ -155,7 +170,8 @@
       "Co-op"
     ],
     "age": 18,
-    "rating": 91
+    "rating": 91,
+    "cover": "co2a21"
   },
   {
     "title": "The Elder Scrolls V: Skyrim",
@@ -165,7 +181,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 94
+    "rating": 94,
+    "cover": "cocs1l"
   },
   {
     "title": "Halo 4",
@@ -174,7 +191,8 @@
       "Shooter"
     ],
     "age": 16,
-    "rating": 87
+    "rating": 87,
+    "cover": "co1xhf"
   },
   {
     "title": "Grand Theft Auto V",
@@ -184,7 +202,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 97
+    "rating": 97,
+    "cover": "co9751"
   },
   {
     "title": "Dark Souls",
@@ -194,6 +213,7 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 89
+    "rating": 89,
+    "cover": "co1x78"
   }
 ]

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
   Check,
@@ -39,14 +39,17 @@ export function GameCover({
   big?: boolean;
   className?: string;
 }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  useEffect(() => setImageFailed(false), [game.cover]);
   return (
     <div className={cn("aspect-[3/4] overflow-hidden rounded-xl bg-muted shadow-sm", className)}>
-      {game.cover ? (
+      {game.cover && !imageFailed ? (
         <img
           src={coverUrl(game.cover, big ? "t_cover_big_2x" : "t_cover_big")}
           alt={`${game.title} cover`}
           loading="lazy"
           decoding="async"
+          onError={() => setImageFailed(true)}
           className="size-full object-cover"
         />
       ) : (

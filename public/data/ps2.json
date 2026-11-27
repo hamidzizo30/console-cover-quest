@@ -7,7 +7,8 @@
       "Racing"
     ],
     "age": 7,
-    "rating": 88
+    "rating": 88,
+    "cover": "co9232"
   },
   {
     "title": "Gran Turismo 3: A-Spec",
@@ -17,7 +18,8 @@
       "Simulator"
     ],
     "age": 3,
-    "rating": 95
+    "rating": 95,
+    "cover": "co5xru"
   },
   {
     "title": "Final Fantasy X",
@@ -27,7 +29,8 @@
       "Adventure"
     ],
     "age": 12,
-    "rating": 92
+    "rating": 92,
+    "cover": "co1tr1"
   },
   {
     "title": "Metal Gear Solid 2: Sons of Liberty",
@@ -37,7 +40,8 @@
       "Stealth"
     ],
     "age": 16,
-    "rating": 95
+    "rating": 95,
+    "cover": "co5e1c"
   },
   {
     "title": "Grand Theft Auto III",
@@ -47,7 +51,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 93
+    "rating": 93,
+    "cover": "co2lb8"
   },
   {
     "title": "Kingdom Hearts",
@@ -57,7 +62,8 @@
       "Adventure"
     ],
     "age": 7,
-    "rating": 85
+    "rating": 85,
+    "cover": "cobphh"
   },
   {
     "title": "Grand Theft Auto: Vice City",
@@ -67,7 +73,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 93
+    "rating": 93,
+    "cover": "co565f"
   },
   {
     "title": "Need for Speed: Underground",
@@ -76,7 +83,8 @@
       "Racing"
     ],
     "age": 7,
-    "rating": 85
+    "rating": 85,
+    "cover": "co6b68"
   },
   {
     "title": "Shadow of the Colossus",
@@ -86,7 +94,8 @@
       "Adventure"
     ],
     "age": 12,
-    "rating": 91
+    "rating": 91,
+    "cover": "co1ozz"
   },
   {
     "title": "God of War",
@@ -96,7 +105,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 94
+    "rating": 94,
+    "cover": "co3ddc"
   },
   {
     "title": "Resident Evil 4",
@@ -106,7 +116,8 @@
       "Shooter"
     ],
     "age": 18,
-    "rating": 96
+    "rating": 96,
+    "cover": "co2wki"
   },
   {
     "title": "Grand Theft Auto: San Andreas",
@@ -116,7 +127,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 95
+    "rating": 95,
+    "cover": "co2lb9"
   },
   {
     "title": "Metal Gear Solid 3: Snake Eater",
@@ -126,7 +138,8 @@
       "Stealth"
     ],
     "age": 18,
-    "rating": 94
+    "rating": 94,
+    "cover": "co5ei5"
   },
   {
     "title": "Burnout 3: Takedown",
@@ -136,7 +149,8 @@
       "Arcade"
     ],
     "age": 7,
-    "rating": 93
+    "rating": 93,
+    "cover": "co1y53"
   },
   {
     "title": "Devil May Cry 3",
@@ -146,7 +160,8 @@
       "Hack and Slash"
     ],
     "age": 16,
-    "rating": 87
+    "rating": 87,
+    "cover": "co1u6u"
   },
   {
     "title": "Okami",
@@ -156,7 +171,8 @@
       "Adventure"
     ],
     "age": 12,
-    "rating": 93
+    "rating": 93,
+    "cover": "co22s8"
   },
   {
     "title": "Final Fantasy XII",
@@ -166,7 +182,8 @@
       "Strategy"
     ],
     "age": 12,
-    "rating": 90
+    "rating": 90,
+    "cover": "co3rhx"
   },
   {
     "title": "God of War II",
@@ -176,7 +193,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 94
+    "rating": 94,
+    "cover": "co3dik"
   },
   {
     "title": "Persona 3 FES",
@@ -186,7 +204,8 @@
       "Strategy"
     ],
     "age": 12,
-    "rating": 89
+    "rating": 89,
+    "cover": "co6j8n"
   },
   {
     "title": "Persona 4",
@@ -196,6 +215,7 @@
       "Strategy"
     ],
     "age": 12,
-    "rating": 92
+    "rating": 92,
+    "cover": "co1u07"
   }
 ]

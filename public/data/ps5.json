@@ -7,7 +7,8 @@
       "Adventure"
     ],
     "age": 7,
-    "rating": 83
+    "rating": 83,
+    "cover": "co9hb4"
   },
   {
     "title": "Demon's Souls",
@@ -17,7 +18,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 92
+    "rating": 92,
+    "cover": "co2kj9"
   },
   {
     "title": "Spider-Man: Miles Morales",
@@ -27,7 +29,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 85
+    "rating": 85,
+    "cover": "cobg1j"
   },
   {
     "title": "Ratchet & Clank: Rift Apart",
@@ -37,7 +40,8 @@
       "Shooter"
     ],
     "age": 12,
-    "rating": 89
+    "rating": 89,
+    "cover": "co2str"
   },
   {
     "title": "Returnal",
@@ -47,7 +51,8 @@
       "Roguelike"
     ],
     "age": 16,
-    "rating": 86
+    "rating": 86,
+    "cover": "co3wc1"
   },
   {
     "title": "Horizon Forbidden West",
@@ -57,7 +62,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 88
+    "rating": 88,
+    "cover": "co2gvu"
   },
   {
     "title": "Gran Turismo 7",
@@ -67,7 +73,8 @@
       "Simulator"
     ],
     "age": 3,
-    "rating": 87
+    "rating": 87,
+    "cover": "co2g84"
   },
   {
     "title": "Elden Ring",
@@ -77,7 +84,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 96
+    "rating": 96,
+    "cover": "co4jni"
   },
   {
     "title": "God of War Ragnarök",
@@ -87,7 +95,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 94
+    "rating": 94,
+    "cover": "coba3d"
   },
   {
     "title": "Hogwarts Legacy",
@@ -97,7 +106,8 @@
       "Adventure"
     ],
     "age": 12,
-    "rating": 84
+    "rating": 84,
+    "cover": "coaav6"
   },
   {
     "title": "Final Fantasy XVI",
@@ -107,7 +117,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 87
+    "rating": 87,
+    "cover": "cobd9i"
   },
   {
     "title": "Spider-Man 2",
@@ -117,7 +128,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 90
+    "rating": 90,
+    "cover": "co5ayp"
   },
   {
     "title": "Baldur's Gate 3",
@@ -127,7 +139,8 @@
       "Strategy"
     ],
     "age": 18,
-    "rating": 96
+    "rating": 96,
+    "cover": "co670h"
   },
   {
     "title": "Helldivers 2",
@@ -137,7 +150,8 @@
       "Co-op"
     ],
     "age": 16,
-    "rating": 82
+    "rating": 82,
+    "cover": "coabbf"
   },
   {
     "title": "Final Fantasy VII Rebirth",
@@ -147,7 +161,8 @@
       "Adventure"
     ],
     "age": 12,
-    "rating": 92
+    "rating": 92,
+    "cover": "cob9k6"
   },
   {
     "title": "Stellar Blade",
@@ -157,7 +172,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 82
+    "rating": 82,
+    "cover": "co9s0t"
   },
   {
     "title": "Astro Bot",
@@ -167,7 +183,8 @@
       "Adventure"
     ],
     "age": 7,
-    "rating": 94
+    "rating": 94,
+    "cover": "coba3k"
   },
   {
     "title": "Black Myth: Wukong",
@@ -177,7 +194,8 @@
       "Adventure"
     ],
     "age": 16,
-    "rating": 82
+    "rating": 82,
+    "cover": "co8h3y"
   },
   {
     "title": "Kingdom Come: Deliverance II",
@@ -187,7 +205,8 @@
       "Adventure"
     ],
     "age": 18,
-    "rating": 88
+    "rating": 88,
+    "cover": "co8qmv"
   },
   {
     "title": "Monster Hunter Wilds",
@@ -197,6 +216,7 @@
       "Adventure"
     ],
     "age": 12,
-    "rating": 89
+    "rating": 89,
+    "cover": "co904o"
   }
 ]

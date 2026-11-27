@@ -310,6 +310,7 @@ export function addLocalRequest(catalogId: string, request: AdminRequest): void 
       createdAt: now(),
     };
   }
+  if (catalog.requests.some((existing) => existing.id === request.id)) return;
   catalog.requests = [request, ...catalog.requests].slice(0, 200);
   saveLocalCatalog(catalog);
   emitLocalRequest(catalogId, request);

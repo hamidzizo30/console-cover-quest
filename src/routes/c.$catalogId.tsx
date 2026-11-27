@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { QRCodeCanvas } from "qrcode.react";
 import {
   ArrowLeft,
   Check,
   Copy,
+  Download,
   Gamepad2,
   MessageCircle,
   Plus,
+  QrCode,
   Search,
-  Send,
   ShieldCheck,
   ShoppingCart,
   Smartphone,
@@ -47,12 +49,12 @@ import {
   loadAllGames,
   type HiddenMap,
 } from "@/lib/game-data";
-import { addLocalRequest, newLocalRequest } from "@/lib/local-data";
+import { newLocalRequest } from "@/lib/local-data";
+import { encodeRequestQr } from "@/lib/request-qr";
 import { hiddenMapFromShare, parseShareParam } from "@/lib/share";
 import type { AdminRequest, CartItem, RequestItem } from "@/lib/types";
 import { friendlyError, isValidCustomerName, isValidCustomerPhone, isUuid } from "@/lib/validation";
 import { supabase } from "@/integrations/supabase/client";
-import type { Json } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/c/$catalogId")({
   head: () => ({
@@ -89,6 +91,7 @@ type SuccessState = {
   smsHref: string | null;
   warning: string | null;
   cloudDelivered: boolean;
+  qrValue: string;
 };
 
 const PAGE = 48;
@@ -117,20 +120,6 @@ async function fetchCloudExclusions(
     if (rows.length < pageSize) break;
   }
   return out;
-}
-
-async function broadcastCloudRequest(catalogId: string, request: AdminRequest): Promise<void> {
-  try {
-    const channel = supabase.channel(`ccq-${catalogId}`, {
-      config: { broadcast: { self: false } },
-    });
-    channel.subscribe();
-    await new Promise<void>((resolve) => window.setTimeout(resolve, 350));
-    await channel.send({ type: "broadcast", event: "new-request", payload: { request } });
-    await supabase.removeChannel(channel);
-  } catch {
-    // The database request remains saved even if the live alert cannot be broadcast.
-  }
 }
 
 function readCart(key: string): CartItem[] {
@@ -373,36 +362,14 @@ function SharedCatalogPage() {
     const request = newLocalRequest({ customerName, customerPhone, items });
     const message = requestMessage(request, catalog);
     setSubmitting(true);
-    let cloudDelivered = false;
-    let warning: string | null = null;
     try {
-      if (catalog.mode === "cloud") {
-        const pGames: Json = cart.map((item) => ({
-          title: item.title,
-          console_id: item.consoleId,
-          cover: item.cover ?? "",
-          year: item.year ? String(item.year) : "",
-        }));
-        const { error } = await supabase.rpc("submit_game_request", {
-          p_catalog_id: catalog.id,
-          p_customer_name: customerName.trim(),
-          p_customer_phone: customerPhone.trim(),
-          p_games: pGames,
-        });
-        if (error) throw error;
-        cloudDelivered = true;
-        await broadcastCloudRequest(catalog.id, request);
-      } else {
-        addLocalRequest(catalog.id, request);
-      }
-      if (catalog.mode === "cloud" && !cloudDelivered) {
-        addLocalRequest(catalog.id, request);
-      }
+      const qrValue = encodeRequestQr(request, catalog.id);
       setSuccess({
         request,
+        qrValue,
         smsHref: catalog.contact ? smsLink(catalog.contact, message) : null,
-        warning,
-        cloudDelivered,
+        warning: null,
+        cloudDelivered: false,
       });
       setCart([]);
       setCheckoutOpen(false);
@@ -411,19 +378,7 @@ function SharedCatalogPage() {
       setView("success");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (cause) {
-      // Keep the request on this device so the customer never loses their selection.
-      addLocalRequest(catalog.id, request);
-      const friendly = friendlyError(cause, "The request could not be delivered.");
-      warning = `${friendly} It was saved on this device; use the share button below to send it to the admin.`;
-      setSuccess({
-        request,
-        smsHref: catalog.contact ? smsLink(catalog.contact, message) : null,
-        warning,
-        cloudDelivered: false,
-      });
-      setCart([]);
-      setCheckoutOpen(false);
-      setView("success");
+      setSubmitError(friendlyError(cause, "Could not create the request QR code."));
     } finally {
       setSubmitting(false);
     }
@@ -541,8 +496,8 @@ function SharedCatalogPage() {
             <div className="mt-6 rounded-3xl border bg-card p-5 text-sm text-muted-foreground">
               <p className="font-semibold text-foreground">How to request</p>
               <p className="mt-1">
-                Open a folder, tap the little plus icon on a game, then use the cart button to enter
-                your name and phone number. The admin receives the date, time and exact game list.
+                Open a folder, tap the little plus icon on a game, then enter your name and phone
+                number. Show the finished request QR to the admin so they can scan and save it.
               </p>
             </div>
           </section>
@@ -656,12 +611,34 @@ function SharedCatalogPage() {
               <div className="mx-auto grid size-16 place-items-center rounded-3xl bg-emerald-50 text-emerald-700">
                 <Check className="size-8" />
               </div>
-              <h1 className="mt-5 font-display text-2xl font-bold">Request ready</h1>
+              <h1 className="mt-5 font-display text-2xl font-bold">Your request QR is ready</h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                {success.cloudDelivered
-                  ? "Your request was sent to the admin. They will see the date, time, your name, phone and selected games."
-                  : "Your request was saved. Use one of the send options below so the admin receives it."}
+                Show this code to {catalog.ownerName}. They will scan it in their admin app to save
+                your name, phone number and selected games.
               </p>
+              <div className="mx-auto mt-5 w-fit rounded-3xl border bg-background p-4 shadow-inner">
+                <QRCodeCanvas
+                  id="customer-request-qr"
+                  value={success.qrValue}
+                  size={264}
+                  level="L"
+                  marginSize={2}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const canvas = document.getElementById("customer-request-qr") as HTMLCanvasElement | null;
+                  if (!canvas) return;
+                  const anchor = document.createElement("a");
+                  anchor.download = "game-request-qr.png";
+                  anchor.href = canvas.toDataURL("image/png");
+                  anchor.click();
+                }}
+                className="mt-3 inline-flex items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm font-semibold"
+              >
+                <Download className="size-4" /> Save QR image
+              </button>
               {success.warning && (
                 <div className="mt-4 text-left">
                   <StatusBanner tone="warning">{success.warning}</StatusBanner>
@@ -794,7 +771,7 @@ function SharedCatalogPage() {
       )}
 
       {checkoutOpen && (
-        <Modal title="Send your game request" onClose={() => setCheckoutOpen(false)}>
+        <Modal title="Create your request QR" onClose={() => setCheckoutOpen(false)}>
           {submitError && (
             <div className="mb-4">
               <StatusBanner tone="error" onDismiss={() => setSubmitError(null)}>
@@ -872,7 +849,7 @@ function SharedCatalogPage() {
               disabled={submitting}
               className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary font-semibold text-primary-foreground disabled:opacity-60"
             >
-              <Send className="size-4" /> {submitting ? "Sending…" : "Send request"}
+              <QrCode className="size-4" /> {submitting ? "Creating QR…" : "Generate request QR"}
             </button>
           </form>
           <div className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground">

@@ -3,7 +3,7 @@ import { normalizeUsername } from "./validation";
 
 export const PREINSTALLED_USERNAME = "djamal";
 export const PREINSTALLED_PASSWORD = "0102";
-export const AUTH_EMAIL_DOMAIN = "console-cover-quest.local";
+export const AUTH_EMAIL_DOMAIN = "app.local";
 
 export function usernameToEmail(username: string): string {
   return `${normalizeUsername(username)}@${AUTH_EMAIL_DOMAIN}`;

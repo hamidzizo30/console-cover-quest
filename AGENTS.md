@@ -30,3 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Console game libraries are static JSON in public/data/<console>.json (built offline from the source site + IGDB); covers load from the IGDB image CDN by image_id. Why: thousands of games, no backend needed.
+- Lovable Cloud stores admin identities, roles, per-admin availability and scanned requests; public catalog reads remain anonymous. Why: customers never sign in while admin data stays protected.
+- Customer request QR codes carry the request payload itself; admins scan and save them. Why: handoff must work without an online customer submission.
+- PWA support is manifest-only with no app-shell service worker. Why: PWABuilder packaging is needed, offline caching is not requested and stale game data must not persist.

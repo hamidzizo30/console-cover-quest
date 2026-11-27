@@ -44,6 +44,8 @@ describe("local admin fallback", () => {
       items: [{ consoleId: "ps4", gameTitle: "Beta" }],
     });
     addLocalRequest(admin.id, request);
+    addLocalRequest(admin.id, request);
+    expect(getLocalCatalog(admin.id)?.requests).toHaveLength(1);
     const withRequest = getLocalCatalog(admin.id);
     expect(withRequest?.requests[0]?.customerName).toBe("Amine");
     expect(withRequest?.requests[0]?.status).toBe("new");
