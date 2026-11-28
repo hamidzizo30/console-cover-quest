@@ -28,8 +28,7 @@ export function isValidCustomerName(value: string): boolean {
 }
 
 export function isValidCustomerPhone(value: string): boolean {
-  const trimmed = value.trim();
-  return trimmed.length >= 5 && trimmed.length <= 30 && PHONE_PATTERN.test(trimmed);
+  return /^[0-9]{10}$/.test(value.replace(/\s/g, ""));
 }
 
 export function isUuid(value: string): boolean {

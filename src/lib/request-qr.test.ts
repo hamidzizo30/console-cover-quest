@@ -6,7 +6,7 @@ import type { AdminRequest } from "./types";
 const request: AdminRequest = {
   id: "7d3db6a1-82ce-4c2b-a4a9-e56ed0f0c37d",
   customerName: "Amine Benali",
-  customerPhone: "+213 600 000 000",
+  customerPhone: "0600000000",
   status: "new",
   createdAt: "2026-11-27T06:30:00.000Z",
   items: [

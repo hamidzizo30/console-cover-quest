@@ -33,3 +33,4 @@ use the editor.
 - Lovable Cloud stores admin identities, roles, per-admin availability and scanned requests; public catalog reads remain anonymous. Why: customers never sign in while admin data stays protected.
 - Customer request QR codes carry the request payload itself; admins scan and save them. Why: handoff must work without an online customer submission.
 - PWA support is manifest-only with no app-shell service worker. Why: PWABuilder packaging is needed, offline caching is not requested and stale game data must not persist.
+- Admin request history is kept in localStorage (src/lib/request-history.ts), grouped by day. Why: user wants history stored on the admin's phone.

@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { QRCodeCanvas } from "qrcode.react";
 import {
+  History,
   ArrowLeft,
   Bell,
   BellRing,
@@ -59,6 +60,7 @@ import {
   type Game,
 } from "@/lib/consoles";
 import { randomId } from "@/lib/crypto";
+import { addToHistory, groupByDay, readHistory } from "@/lib/request-history";
 import {
   emptyHiddenMap,
   hiddenMapFromExclusions,
@@ -124,7 +126,7 @@ export const Route = createFileRoute("/admin")({
 });
 
 type Mode = "cloud" | "local";
-type Tab = "library" | "qr" | "scan" | "requests" | "admins";
+type Tab = "library" | "qr" | "scan" | "requests" | "history" | "admins";
 
 type DashboardData = {
   mode: Mode;
@@ -136,7 +138,7 @@ type DashboardData = {
 };
 
 const PAGE = 48;
-const defaultFilters: Filters = { q: "", genre: null, maxAge: null, sort: "az" };
+const defaultFilters: Filters = { q: "", genre: null, maxAge: null, sort: "rating" };
 
 function fromSnapshot(snapshot: AdminSnapshot): DashboardData {
   return {
@@ -278,6 +280,8 @@ function AdminDashboardPage() {
   const navigate = useNavigate();
   const [data, setData] = useState<DashboardData | null>(null);
   const [tab, setTab] = useState<Tab>("library");
+  const [history, setHistory] = useState<AdminRequest[]>([]);
+  const [openDay, setOpenDay] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<AdminRequest | null>(null);
@@ -314,6 +318,10 @@ function AdminDashboardPage() {
   const modeRef = useRef<Mode | "checking">("checking");
   const catalogIdRef = useRef<string | null>(null);
   const knownRequestIds = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    setHistory(data?.requests.length ? addToHistory(data.requests) : readHistory());
+  }, [data?.requests]);
 
   useEffect(() => {
     setNotificationPermission(
@@ -829,6 +837,12 @@ function AdminDashboardPage() {
             badge={unreadCount}
           />
           <TabButton
+            active={tab === "history"}
+            onClick={() => setTab("history")}
+            icon={<History className="size-4" />}
+            label="History"
+          />
+          <TabButton
             active={tab === "admins"}
             onClick={() => setTab("admins")}
             icon={<Users className="size-4" />}
@@ -1018,19 +1032,19 @@ function AdminDashboardPage() {
               />
             ) : (
               <>
-                <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
+                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                   {filteredGames.slice(0, limit).map((game) => {
                     const isHidden = hiddenSet.has(game.title);
                     return (
                       <li key={game.title} className="min-w-0">
                         <div
-                          className={`rounded-2xl border p-2 transition ${isHidden ? "border-destructive/30 bg-destructive/5 opacity-75" : "bg-card"}`}
+                          className={`rounded-lg border p-1.5 transition ${isHidden ? "border-destructive/30 bg-destructive/5 opacity-75" : "bg-card"}`}
                         >
-                          <GameCover game={game} />
-                          <p className="mt-2 line-clamp-2 text-xs font-semibold leading-snug">
+                          <GameCover game={game} className="w-full rounded-md" />
+                          <p className="mt-2 truncate text-sm font-semibold">
                             {game.title}
                           </p>
-                          <p className="text-[11px] text-muted-foreground">
+                          <p className="truncate text-xs text-muted-foreground">
                             {[game.year, game.genres?.[0]].filter(Boolean).join(" · ")}
                           </p>
                           <button
@@ -1304,6 +1318,82 @@ function AdminDashboardPage() {
                     </div>
                   </li>
                 ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {tab === "history" && (
+          <section className="space-y-4">
+            <div>
+              <h2 className="font-display text-xl font-bold">Daily history</h2>
+              <p className="text-sm text-muted-foreground">
+                Every request you received, grouped by day and saved on this phone.
+              </p>
+            </div>
+            {history.length === 0 ? (
+              <EmptyState
+                title="No history yet"
+                description="Scanned customer requests will appear here, day by day."
+              />
+            ) : (
+              <ul className="space-y-3">
+                {groupByDay(history).map((group) => {
+                  const games = group.requests.reduce((n, r) => n + r.items.length, 0);
+                  const isOpen = openDay === group.day;
+                  return (
+                    <li key={group.day} className="rounded-2xl border bg-card">
+                      <button
+                        type="button"
+                        onClick={() => setOpenDay(isOpen ? null : group.day)}
+                        className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4 text-left"
+                      >
+                        <span className="min-w-0">
+                          <span className="block truncate font-semibold">
+                            {new Date(`${group.day}T12:00:00`).toLocaleDateString(undefined, {
+                              weekday: "long",
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                            })}
+                          </span>
+                          <span className="text-sm text-muted-foreground">
+                            {group.requests.length}{" "}
+                            {group.requests.length === 1 ? "request" : "requests"} · {games}{" "}
+                            {games === 1 ? "game" : "games"}
+                          </span>
+                        </span>
+                        <span className="text-sm font-semibold text-primary">
+                          {isOpen ? "Hide" : "View"}
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <ul className="divide-y border-t">
+                          {group.requests.map((r) => (
+                            <li key={r.id} className="p-4 text-sm">
+                              <p className="font-semibold">
+                                {new Date(r.createdAt).toLocaleTimeString(undefined, {
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                })}{" "}
+                                · {r.customerName}
+                              </p>
+                              <a
+                                href={`tel:${r.customerPhone.replace(/[^0-9+]/g, "")}`}
+                                className="text-primary"
+                              >
+                                {r.customerPhone}
+                              </a>
+                              <p className="mt-1 text-muted-foreground">
+                                {r.items.map((i) => i.gameTitle).join(", ")}
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </section>

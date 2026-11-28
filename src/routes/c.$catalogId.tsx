@@ -95,7 +95,7 @@ type SuccessState = {
 };
 
 const PAGE = 48;
-const defaultFilters: Filters = { q: "", genre: null, maxAge: null, sort: "az" };
+const defaultFilters: Filters = { q: "", genre: null, maxAge: null, sort: "rating" };
 
 async function fetchPublicCatalog(catalogId: string): Promise<{
   id: string;
@@ -346,7 +346,7 @@ function SharedCatalogPage() {
       return;
     }
     if (!isValidCustomerPhone(customerPhone)) {
-      setSubmitError("Enter a valid phone number (digits, +, spaces, brackets or dashes).");
+      setSubmitError("Enter a phone number of exactly 10 digits.");
       return;
     }
     const items: RequestItem[] = cart.map((item) => ({
@@ -557,7 +557,7 @@ function SharedCatalogPage() {
               />
             ) : (
               <>
-                <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
+                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
                   {filteredGames.slice(0, limit).map((game) => {
                     const inCart = cartKeys.has(`${selectedConsole}:${game.title}`);
                     return (
@@ -565,13 +565,13 @@ function SharedCatalogPage() {
                         <button
                           type="button"
                           onClick={() => setOpenGame(game)}
-                          className="w-full rounded-2xl border bg-card p-2 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                          className="w-full rounded-lg border bg-card p-1.5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                         >
-                          <GameCover game={game} />
-                          <p className="mt-2 line-clamp-2 pr-6 text-xs font-semibold leading-snug">
+                          <GameCover game={game} className="w-full rounded-md" />
+                          <p className="mt-2 truncate text-sm font-semibold">
                             {game.title}
                           </p>
-                          <p className="text-[11px] text-muted-foreground">
+                          <p className="truncate text-xs text-muted-foreground">
                             {[game.year, game.genres?.[0]].filter(Boolean).join(" · ")}
                           </p>
                         </button>
@@ -827,15 +827,17 @@ function SharedCatalogPage() {
             <Field
               label="Phone number"
               htmlFor="customer-phone"
-              hint="The admin uses this to contact you about the request."
+              hint="10 digits. The admin uses this to contact you about the request."
             >
               <input
                 id="customer-phone"
                 value={customerPhone}
-                onChange={(event) => setCustomerPhone(event.target.value)}
+                onChange={(event) => setCustomerPhone(event.target.value.replace(/\D/g, "").slice(0, 10))}
                 className={inputClass}
-                placeholder="06 00 00 00 00"
-                inputMode="tel"
+                placeholder="0600000000"
+                inputMode="numeric"
+                maxLength={10}
+                pattern="[0-9]{10}"
                 autoComplete="tel"
                 required
               />
