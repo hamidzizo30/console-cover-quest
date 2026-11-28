@@ -97,29 +97,29 @@ type SuccessState = {
 const PAGE = 48;
 const defaultFilters: Filters = { q: "", genre: null, maxAge: null, sort: "az" };
 
-async function fetchCloudExclusions(
-  ownerId: string,
-): Promise<Array<{ consoleId: ConsoleId; gameKey: string }>> {
-  const out: Array<{ consoleId: ConsoleId; gameKey: string }> = [];
-  const pageSize = 1000;
-  for (let start = 0; start < 50000; start += pageSize) {
-    const { data, error } = await supabase
-      .from("game_exclusions")
-      .select("console_id,game_key")
-      .eq("owner_id", ownerId)
-      .order("console_id")
-      .order("game_key")
-      .range(start, start + pageSize - 1);
-    if (error) throw new Error(error.message || "Could not load the available games");
-    const rows = (data ?? []) as Array<Record<string, unknown>>;
-    for (const row of rows) {
-      const consoleId = typeof row["console_id"] === "string" ? row["console_id"] : "";
-      const gameKey = typeof row["game_key"] === "string" ? row["game_key"] : "";
-      if (isConsoleId(consoleId) && gameKey) out.push({ consoleId, gameKey });
-    }
-    if (rows.length < pageSize) break;
+async function fetchPublicCatalog(catalogId: string): Promise<{
+  id: string;
+  title: string;
+  owner_id: string;
+  exclusions: Array<{ consoleId: ConsoleId; gameKey: string }>;
+} | null> {
+  const { data, error } = await supabase.rpc("get_public_catalog", { p_catalog_id: catalogId });
+  if (error) throw new Error("Could not load the available games");
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  const record = data as Record<string, unknown>;
+  const rows = Array.isArray(record["exclusions"]) ? record["exclusions"] : [];
+  const exclusions: Array<{ consoleId: ConsoleId; gameKey: string }> = [];
+  for (const row of rows as Array<Record<string, unknown>>) {
+    const consoleId = typeof row["console_id"] === "string" ? row["console_id"] : "";
+    const gameKey = typeof row["game_key"] === "string" ? row["game_key"] : "";
+    if (isConsoleId(consoleId) && gameKey) exclusions.push({ consoleId, gameKey });
   }
-  return out;
+  return {
+    id: String(record["id"] ?? ""),
+    title: typeof record["title"] === "string" ? record["title"] : "",
+    owner_id: String(record["owner_id"] ?? ""),
+    exclusions,
+  };
 }
 
 function readCart(key: string): CartItem[] {
@@ -227,13 +227,9 @@ function SharedCatalogPage() {
           });
           setHidden(hiddenMapFromShare(payload, games));
         } else if (isUuid(catalogId)) {
-          const { data, error } = await supabase
-            .from("shared_catalogs")
-            .select("id,title,owner_id")
-            .eq("id", catalogId)
-            .maybeSingle();
-          if (error || !data) throw new Error("This catalog link is no longer available");
-          const exclusions = await fetchCloudExclusions(data.owner_id);
+          const data = await fetchPublicCatalog(catalogId);
+          if (!data) throw new Error("This catalog link is no longer available");
+          const exclusions = data.exclusions;
           if (!alive) return;
           setCatalog({
             id: data.id,

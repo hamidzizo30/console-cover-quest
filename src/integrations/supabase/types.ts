@@ -189,6 +189,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_public_catalog: { Args: { p_catalog_id: string }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
