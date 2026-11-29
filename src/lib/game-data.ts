@@ -21,6 +21,9 @@ function normalizeGame(value: unknown): Game | null {
   if (typeof record["rating"] === "number" && Number.isFinite(record["rating"]))
     game.rating = record["rating"];
   if (typeof record["summary"] === "string" && record["summary"]) game.summary = record["summary"];
+  if (typeof record["size"] === "number" && Number.isFinite(record["size"]) && record["size"] > 0)
+    game.size = record["size"];
+  if (record["sizeSrc"] === "rawg") game.sizeSrc = "rawg";
   return game;
 }
 

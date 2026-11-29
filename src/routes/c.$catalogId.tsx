@@ -576,7 +576,9 @@ function SharedCatalogPage() {
                             {game.title}
                           </p>
                           <p className="truncate text-xs text-muted-foreground">
-                            {[game.year, game.genres?.[0]].filter(Boolean).join(" · ")}
+                            {[game.year, game.genres?.[0], game.size != null ? formatSize(game.size) : null]
+                              .filter(Boolean)
+                              .join(" · ")}
                           </p>
                         </button>
                         <button

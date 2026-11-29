@@ -53,6 +53,7 @@ import {
   CONSOLE_IDS,
   filterGames,
   formatDateTime,
+  formatSize,
   getConsole,
   isConsoleId,
   type ConsoleId,
@@ -1045,7 +1046,9 @@ function AdminDashboardPage() {
                             {game.title}
                           </p>
                           <p className="truncate text-xs text-muted-foreground">
-                            {[game.year, game.genres?.[0]].filter(Boolean).join(" · ")}
+                            {[game.year, game.genres?.[0], game.size != null ? formatSize(game.size) : null]
+                              .filter(Boolean)
+                              .join(" · ")}
                           </p>
                           <button
                             type="button"
