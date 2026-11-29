@@ -34,3 +34,4 @@ use the editor.
 - Customer request QR codes carry the request payload itself; admins scan and save them. Why: handoff must work without an online customer submission.
 - PWA support is manifest-only with no app-shell service worker. Why: PWABuilder packaging is needed, offline caching is not requested and stale game data must not persist.
 - Admin request history is kept in localStorage (src/lib/request-history.ts), grouped by day. Why: user wants history stored on the admin's phone.
+- Game install sizes (size in GB, sizeSrc=rawg when from RAWG PC storage requirement, else a console/era estimate) are baked into public/data/*.json by scripts/rawg-storage.py using the RAWG_API_KEY secret. Why: RAWG has no console sizes and the catalog stays static.

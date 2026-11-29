@@ -8,6 +8,7 @@ export type CartItem = {
   title: string;
   cover?: string;
   year?: number;
+  size?: number;
 };
 
 export type RequestItem = {

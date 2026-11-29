@@ -6,6 +6,10 @@ export type Game = {
   age?: number;
   rating?: number;
   summary?: string;
+  /** Estimated install size in GB. */
+  size?: number;
+  /** "rawg" when the size comes from RAWG's storage requirement, otherwise an estimate. */
+  sizeSrc?: string;
 };
 
 export const CONSOLE_IDS = ["ps5", "ps4", "ps3", "ps2", "xbox360"] as const;
@@ -125,4 +129,16 @@ export function formatDateTime(iso: string): string {
     hour: "2-digit",
     minute: "2-digit",
   }).format(date);
+}
+
+/** Formats a GB amount, e.g. 0.8 → "800 MB", 45 → "45 GB", 1530 → "1.53 TB". */
+export function formatSize(gb: number): string {
+  if (gb < 1) return `${Math.round(gb * 1000)} MB`;
+  if (gb >= 1000) return `${(gb / 1000).toFixed(2)} TB`;
+  return `${Number.isInteger(gb) ? gb : gb.toFixed(1)} GB`;
+}
+
+/** Sum of the estimated sizes of the given items (missing sizes count as 0). */
+export function totalSize(items: ReadonlyArray<{ size?: number }>): number {
+  return Math.round(items.reduce((sum, item) => sum + (item.size ?? 0), 0) * 10) / 10;
 }

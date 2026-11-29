@@ -37,6 +37,8 @@ import {
   CONSOLE_IDS,
   filterGames,
   formatDateTime,
+  formatSize,
+  totalSize,
   getConsole,
   isConsoleId,
   type ConsoleId,
@@ -138,6 +140,7 @@ function readCart(key: string): CartItem[] {
       const item: CartItem = { consoleId, title };
       if (typeof row["cover"] === "string" && row["cover"]) item.cover = row["cover"];
       if (typeof row["year"] === "number" && Number.isFinite(row["year"])) item.year = row["year"];
+      if (typeof row["size"] === "number" && Number.isFinite(row["size"])) item.size = row["size"];
       items.push(item);
     }
     return items.slice(0, 50);
@@ -330,6 +333,7 @@ function SharedCatalogPage() {
       const item: CartItem = { consoleId: selectedConsole, title: game.title };
       if (game.cover) item.cover = game.cover;
       if (game.year) item.year = game.year;
+      if (game.size) item.size = game.size;
       return [...current, item];
     });
   }
@@ -731,6 +735,14 @@ function SharedCatalogPage() {
               <dl className="space-y-1 text-sm">
                 <MetaRow label="Released" value={openGame.year} />
                 <MetaRow
+                  label="Storage"
+                  value={
+                    openGame.size != null
+                      ? `${openGame.sizeSrc === "rawg" ? "" : "~"}${formatSize(openGame.size)}`
+                      : undefined
+                  }
+                />
+                <MetaRow
                   label="Age"
                   value={openGame.age != null ? `${openGame.age}+` : undefined}
                 />
@@ -779,6 +791,10 @@ function SharedCatalogPage() {
             <p className="text-sm font-semibold">
               {cart.length} selected {cart.length === 1 ? "game" : "games"}
             </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Estimated storage needed:{" "}
+              <span className="font-semibold text-foreground">{formatSize(totalSize(cart))}</span>
+            </p>
             <ul className="mt-2 max-h-40 space-y-1 overflow-y-auto text-sm text-muted-foreground">
               {cart.map((item) => (
                 <li
@@ -786,6 +802,9 @@ function SharedCatalogPage() {
                   className="flex items-center justify-between gap-2"
                 >
                   <span className="truncate">{item.title}</span>
+                  {item.size != null && (
+                    <span className="ml-auto shrink-0 text-xs">{formatSize(item.size)}</span>
+                  )}
                   <button
                     type="button"
                     onClick={() =>
