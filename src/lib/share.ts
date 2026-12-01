@@ -1,6 +1,7 @@
 import { CONSOLE_IDS, isConsoleId, type ConsoleId, type Game } from "./consoles";
 import { stableId } from "./crypto";
 import { emptyHiddenMap, type HiddenMap } from "./game-data";
+import type { GameOverride } from './game-values';
 
 type HiddenEncoding = {
   c: number;
@@ -11,6 +12,7 @@ type HiddenEncoding = {
 };
 
 export type SharePayload = {
+  overrides?: GameOverride[];
   v: 1;
   c: string;
   t: string;
@@ -20,6 +22,7 @@ export type SharePayload = {
 };
 
 export type ShareInput = {
+  overrides?: GameOverride[];
   catalogId: string;
   title: string;
   ownerName: string;
@@ -149,6 +152,7 @@ export function buildShareParam(input: ShareInput): string {
     if (indices.length > 0) hidden[consoleId] = encodeHidden(indices, games);
   }
   return jsonToParam({
+    ...(input.overrides?.length ? { overrides: input.overrides } : {}),
     v: 1,
     c: input.catalogId,
     t: input.title.slice(0, 100),

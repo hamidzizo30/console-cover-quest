@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { QRCodeCanvas } from "qrcode.react";
 import {
   History,
+  Pencil,
   ArrowLeft,
   Bell,
   BellRing,
@@ -36,6 +37,9 @@ import {
 } from "react";
 
 import { RequestScanner } from "@/components/request-scanner";
+import { Button } from '@/components/ui/button';
+import { GameValueEditor } from '@/components/game-value-editor';
+import { applyGameValues, formatPrice, readLocalOverrides, type GameOverride } from '@/lib/game-values';
 import {
   BrandLockup,
   Chip,
@@ -280,6 +284,9 @@ function slugify(value: string): string {
 function AdminDashboardPage() {
   const navigate = useNavigate();
   const [data, setData] = useState<DashboardData | null>(null);
+  const [overrides, setOverrides] = useState<GameOverride[]>([]);
+  const [editingGame, setEditingGame] = useState<Game | null>(null);
+  const [valuesLoading, setValuesLoading] = useState(true);
   const [tab, setTab] = useState<Tab>("library");
   const [history, setHistory] = useState<AdminRequest[]>([]);
   const [openDay, setOpenDay] = useState<string | null>(null);
@@ -431,6 +438,44 @@ function AdminDashboardPage() {
   const catalogId = data?.catalog.id;
 
   useEffect(() => {
+    if (!data) return;
+    let alive = true;
+    setValuesLoading(true);
+    if (data.mode === 'local') {
+      setOverrides(readLocalOverrides(data.catalog.id));
+      setValuesLoading(false);
+      return;
+    }
+    const ownerId = data.profile.id;
+    async function loadValues() {
+      const rows: GameOverride[] = [];
+      for (let start = 0; start < 50000; start += 1000) {
+        const result = await supabase.from('game_overrides').select('console_id,game_key,size_gb,price_da').eq('owner_id', ownerId).order('console_id').order('game_key').range(start, start + 999);
+        if (result.error) throw new Error(result.error.message);
+        for (const row of result.data ?? []) {
+          if (isConsoleId(row.console_id)) rows.push({ consoleId: row.console_id, gameKey: row.game_key, size: Number(row.size_gb), price: row.price_da });
+        }
+        if ((result.data?.length ?? 0) < 1000) break;
+      }
+      if (alive) setOverrides(rows);
+    }
+    void loadValues().catch(cause => { if (alive) setError(friendlyError(cause, 'Could not load game prices.')); }).finally(() => { if (alive) setValuesLoading(false); });
+    return () => { alive = false; };
+  }, [data?.mode, data?.profile.id, data?.catalog.id]);
+
+  async function saveGameValues(value: GameOverride) {
+    if (!data) throw new Error('Please sign in again.');
+    const next = [...overrides.filter(o => !(o.consoleId === value.consoleId && o.gameKey === value.gameKey)), value];
+    if (data.mode === 'cloud') {
+      const result = await supabase.from('game_overrides').upsert({ owner_id: data.profile.id, console_id: value.consoleId, game_key: value.gameKey, size_gb: value.size, price_da: value.price }, { onConflict: 'owner_id,console_id,game_key' });
+      if (result.error) throw new Error(result.error.message);
+    } else {
+      localStorage.setItem(`ccq:game-values:${data.catalog.id}`, JSON.stringify(next));
+    }
+    setOverrides(next);
+  }
+
+  useEffect(() => {
     if (mode !== "cloud" || !catalogId) return;
     const dbChannel = supabase
       .channel(`admin-db-${catalogId}`)
@@ -519,6 +564,7 @@ function AdminDashboardPage() {
           contact: data.catalog.contact,
           hiddenByConsole: data.hidden,
           gamesByConsole: games,
+          overrides,
         });
         const link = shareUrl(window.location.origin, data.catalog.id, param);
         if (!alive) return;
@@ -538,9 +584,10 @@ function AdminDashboardPage() {
     return () => {
       alive = false;
     };
-  }, [data]);
+  }, [data, overrides]);
 
-  const { games, loading: gamesLoading, error: gamesError } = useGames(selectedConsole);
+  const { games: baseGames, loading: gamesLoading, error: gamesError } = useGames(selectedConsole);
+  const games = useMemo(() => applyGameValues(baseGames, selectedConsole, overrides), [baseGames, selectedConsole, overrides]);
   const hiddenSet = useMemo(
     () => data?.hidden[selectedConsole] ?? new Set<string>(),
     [data?.hidden, selectedConsole],
@@ -853,6 +900,7 @@ function AdminDashboardPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+        {editingGame && <GameValueEditor game={editingGame} consoleId={selectedConsole} onClose={() => setEditingGame(null)} onSave={saveGameValues} />}
         <section className="mb-6 overflow-hidden rounded-3xl border bg-gradient-to-br from-primary to-primary/80 p-6 text-primary-foreground shadow-sm">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -1053,6 +1101,7 @@ function AdminDashboardPage() {
                           <button
                             type="button"
                             disabled={saving}
+                            data-availability={game.title}
                             onClick={() =>
                               void applyAvailability(selectedConsole, [game.title], isHidden)
                             }
@@ -1065,6 +1114,10 @@ function AdminDashboardPage() {
                             )}
                             {isHidden ? "Hidden" : "Available"}
                           </button>
+                          <div className="mt-2 flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-primary">{formatPrice(game.price ?? 0)}</span>
+                            <Button variant="outline" size="icon" disabled={valuesLoading} title="Edit storage and price" aria-label={`Edit ${game.title}`} onClick={() => setEditingGame(game)}><Pencil /></Button>
+                          </div>
                         </div>
                       </li>
                     );

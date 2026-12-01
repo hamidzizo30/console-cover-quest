@@ -1,5 +1,6 @@
 export type Game = {
   title: string;
+  price?: number;
   cover?: string;
   year?: number;
   genres?: string[];
@@ -70,7 +71,7 @@ export function getConsole(id: string): ConsoleDefinition | undefined {
 }
 
 export const coverUrl = (id: string, size: "t_cover_big" | "t_cover_big_2x" = "t_cover_big") =>
-  `https://images.igdb.com/igdb/image/upload/${size}/${id}.jpg`;
+  id.startsWith("/") || id.startsWith("https://") ? id : `https://images.igdb.com/igdb/image/upload/${size}/${id}.jpg`;
 
 export type Filters = {
   q: string;

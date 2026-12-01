@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { CONSOLE_IDS, type ConsoleId, type Game, isConsoleId } from "./consoles";
 import type { HiddenMap } from "./types";
+import { DEFAULT_PRICES } from './game-values';
 
 export type { HiddenMap } from "./types";
 
@@ -37,7 +38,7 @@ export function loadGames(consoleId: ConsoleId): Promise<Game[]> {
       return response.json() as Promise<unknown>;
     })
     .then((payload) =>
-      Array.isArray(payload) ? payload.map(normalizeGame).filter((x): x is Game => x !== null) : [],
+      Array.isArray(payload) ? payload.map(normalizeGame).filter((x): x is Game => x !== null).map(game => ({ ...game, price: DEFAULT_PRICES[consoleId] })) : [],
     )
     .catch((error) => {
       gamePromises.delete(consoleId);

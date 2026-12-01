@@ -52,6 +52,7 @@ import {
   type HiddenMap,
 } from "@/lib/game-data";
 import { newLocalRequest } from "@/lib/local-data";
+import { applyCatalogValues, formatPrice, parseOverrides, totalPrice, type GameOverride } from '@/lib/game-values';
 import { encodeRequestQr } from "@/lib/request-qr";
 import { hiddenMapFromShare, parseShareParam } from "@/lib/share";
 import type { AdminRequest, CartItem, RequestItem } from "@/lib/types";
@@ -104,6 +105,7 @@ async function fetchPublicCatalog(catalogId: string): Promise<{
   title: string;
   owner_id: string;
   exclusions: Array<{ consoleId: ConsoleId; gameKey: string }>;
+  overrides: GameOverride[];
 } | null> {
   const { data, error } = await supabase.rpc("get_public_catalog", { p_catalog_id: catalogId });
   if (error) throw new Error("Could not load the available games");
@@ -121,6 +123,7 @@ async function fetchPublicCatalog(catalogId: string): Promise<{
     title: typeof record["title"] === "string" ? record["title"] : "",
     owner_id: String(record["owner_id"] ?? ""),
     exclusions,
+    overrides: parseOverrides(record['overrides']),
   };
 }
 
@@ -229,6 +232,7 @@ function SharedCatalogPage() {
             mode: "local",
           });
           setHidden(hiddenMapFromShare(payload, games));
+          setGamesByConsole(applyCatalogValues(games, parseOverrides(payload.overrides)));
         } else if (isUuid(catalogId)) {
           const data = await fetchPublicCatalog(catalogId);
           if (!data) throw new Error("This catalog link is no longer available");
@@ -243,6 +247,7 @@ function SharedCatalogPage() {
             ownerId: data.owner_id,
           });
           setHidden(hiddenMapFromExclusions(exclusions));
+          setGamesByConsole(applyCatalogValues(games, data.overrides));
         } else {
           throw new Error("This QR link is incomplete. Ask the admin for a fresh QR code.");
         }
@@ -334,6 +339,7 @@ function SharedCatalogPage() {
       if (game.cover) item.cover = game.cover;
       if (game.year) item.year = game.year;
       if (game.size) item.size = game.size;
+      if (game.price != null) item.price = game.price;
       return [...current, item];
     });
   }
@@ -572,6 +578,7 @@ function SharedCatalogPage() {
                           className="w-full rounded-lg border bg-card p-1.5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                         >
                           <GameCover game={game} className="w-full rounded-md" />
+                          <p className="mt-2 text-sm font-bold text-primary">{formatPrice(game.price ?? 0)}</p>
                           <p className="mt-2 truncate text-sm font-semibold">
                             {game.title}
                           </p>
@@ -736,11 +743,12 @@ function SharedCatalogPage() {
             <div className="min-w-0 flex-1">
               <dl className="space-y-1 text-sm">
                 <MetaRow label="Released" value={openGame.year} />
+                <MetaRow label="Price" value={formatPrice(openGame.price ?? 0)} />
                 <MetaRow
                   label="Storage"
                   value={
                     openGame.size != null
-                      ? `${openGame.sizeSrc === "rawg" ? "" : "~"}${formatSize(openGame.size)}`
+                      ? `${openGame.sizeSrc === "rawg" || openGame.sizeSrc === "admin" ? "" : "~"}${formatSize(openGame.size)}`
                       : undefined
                   }
                 />
@@ -797,6 +805,7 @@ function SharedCatalogPage() {
               Estimated storage needed:{" "}
               <span className="font-semibold text-foreground">{formatSize(totalSize(cart))}</span>
             </p>
+            <p className="mt-1 text-sm font-semibold text-primary">Total price: {formatPrice(totalPrice(cart))}</p>
             <ul className="mt-2 max-h-40 space-y-1 overflow-y-auto text-sm text-muted-foreground">
               {cart.map((item) => (
                 <li
@@ -804,6 +813,7 @@ function SharedCatalogPage() {
                   className="flex items-center justify-between gap-2"
                 >
                   <span className="truncate">{item.title}</span>
+                  <span className="shrink-0 text-xs">{formatPrice(item.price ?? 0)}</span>
                   {item.size != null && (
                     <span className="ml-auto shrink-0 text-xs">{formatSize(item.size)}</span>
                   )}

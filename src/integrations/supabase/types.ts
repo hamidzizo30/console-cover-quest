@@ -43,6 +43,38 @@ export type Database = {
           },
         ]
       }
+      game_overrides: {
+        Row: {
+          console_id: string
+          game_key: string
+          owner_id: string
+          price_da: number
+          size_gb: number
+        }
+        Insert: {
+          console_id: string
+          game_key: string
+          owner_id: string
+          price_da: number
+          size_gb: number
+        }
+        Update: {
+          console_id?: string
+          game_key?: string
+          owner_id?: string
+          price_da?: number
+          size_gb?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "game_overrides_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       game_requests: {
         Row: {
           catalog_id: string

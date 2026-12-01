@@ -6,6 +6,7 @@ export type SerializedHiddenMap = Record<string, string[]>;
 export type CartItem = {
   consoleId: ConsoleId;
   title: string;
+  price?: number;
   cover?: string;
   year?: number;
   size?: number;
