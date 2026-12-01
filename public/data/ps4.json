@@ -171,8 +171,17 @@
     "sizeSrc": "rawg"
   },
   {
-    "size": 40,
-    "title": "Tomb Raider: Legend (Limited Edition)"
+    "title": "Tomb Raider: Legend (Limited Edition)",
+    "cover": "co96hd",
+    "year": 2024,
+    "genres": [
+      "Shooter",
+      "Platform",
+      "Adventure"
+    ],
+    "age": 18,
+    "summary": "This is an emulated version of the classic PS2 action-adventure title Tomb Raider: Legend, available on PS4 and PS5 for the first time. The port features enhancements such as up-rendering, rewind, quick save, and customizable video filters.",
+    "size": 50.0
   },
   {
     "title": "Uncharted: Drake's Fortune Remastered",

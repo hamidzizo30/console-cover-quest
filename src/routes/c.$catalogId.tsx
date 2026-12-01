@@ -52,7 +52,7 @@ import {
   type HiddenMap,
 } from "@/lib/game-data";
 import { newLocalRequest } from "@/lib/local-data";
-import { applyCatalogValues, formatPrice, parseOverrides, totalPrice, type GameOverride } from '@/lib/game-values';
+import { applyCatalogValues, formatPrice, parseOverrides, reconcileCart, totalPrice, type GameOverride } from '@/lib/game-values';
 import { encodeRequestQr } from "@/lib/request-qr";
 import { hiddenMapFromShare, parseShareParam } from "@/lib/share";
 import type { AdminRequest, CartItem, RequestItem } from "@/lib/types";
@@ -268,6 +268,11 @@ function SharedCatalogPage() {
       alive = false;
     };
   }, [catalogId]);
+
+  useEffect(() => {
+    if (!gamesByConsole || !cartLoaded || loading) return;
+    setCart(current => reconcileCart(current, gamesByConsole, hidden));
+  }, [gamesByConsole, cartLoaded, loading, hidden]);
 
   const folderStats = useMemo(() => {
     const out = {} as Record<ConsoleId, { available: number; hidden: number; total: number }>;

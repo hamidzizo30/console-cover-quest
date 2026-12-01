@@ -1115,7 +1115,7 @@ function AdminDashboardPage() {
                             {isHidden ? "Hidden" : "Available"}
                           </button>
                           <div className="mt-2 flex items-center justify-between gap-2">
-                            <span className="text-sm font-bold text-primary">{formatPrice(game.price ?? 0)}</span>
+                            <div className="min-w-0"><p className="text-sm font-bold text-primary">{formatPrice(game.price ?? 0)}</p>{game.size != null && <p className="text-xs text-muted-foreground">{formatSize(game.size)}</p>}</div>
                             <Button variant="outline" size="icon" disabled={valuesLoading} title="Edit storage and price" aria-label={`Edit ${game.title}`} onClick={() => setEditingGame(game)}><Pencil /></Button>
                           </div>
                         </div>

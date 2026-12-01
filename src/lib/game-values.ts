@@ -1,4 +1,5 @@
 import { CONSOLE_IDS, isConsoleId, type ConsoleId, type Game } from './consoles';
+import type { CartItem, HiddenMap } from './types';
 
 export const DEFAULT_PRICES: Record<ConsoleId, number> = { ps2: 100, ps3: 200, xbox360: 200, ps4: 300, ps5: 800 };
 export type GameOverride = { consoleId: ConsoleId; gameKey: string; size: number; price: number };
@@ -26,6 +27,13 @@ export function applyCatalogValues(games: Record<ConsoleId, Game[]>, overrides: 
 }
 export const formatPrice = (price: number) => `${price.toLocaleString('en-US')} DA`;
 export const totalPrice = (items: ReadonlyArray<{ price?: number }>) => items.reduce((sum, item) => sum + (item.price ?? 0), 0);
+export function reconcileCart(cart: readonly CartItem[], games: Record<ConsoleId, Game[]>, hidden: HiddenMap): CartItem[] {
+  return cart.flatMap(item => {
+    const game = games[item.consoleId].find(g => g.title === item.title);
+    if (!game || hidden[item.consoleId].has(item.title)) return [];
+    return [{ consoleId: item.consoleId, ...game }];
+  });
+}
 export function readLocalOverrides(catalogId: string): GameOverride[] {
   try { return parseOverrides(JSON.parse(localStorage.getItem(`ccq:game-values:${catalogId}`) ?? '[]')); } catch { return []; }
 }

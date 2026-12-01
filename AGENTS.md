@@ -35,3 +35,4 @@ use the editor.
 - PWA support is manifest-only with no app-shell service worker. Why: PWABuilder packaging is needed, offline caching is not requested and stale game data must not persist.
 - Admin request history is kept in localStorage (src/lib/request-history.ts), grouped by day. Why: user wants history stored on the admin's phone.
 - Game install sizes (size in GB, sizeSrc=rawg when from RAWG PC storage requirement, else a console/era estimate) are baked into public/data/*.json by scripts/rawg-storage.py using the RAWG_API_KEY secret. Why: RAWG has no console sizes and the catalog stays static.
+- Per-admin game values are owner-scoped overrides read through RLS and the catalog-ID public RPC; local-mode values travel in newly generated share links. Why: customers see their admin's values without rewriting shared static game data or GitHub.
