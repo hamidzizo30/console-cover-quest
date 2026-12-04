@@ -11,3 +11,4 @@
 - [x] Replace PS4 with the uploaded title list and PES Monster cover (211 unique titles).
 - [x] Add per-admin editable storage sizes and prices, visible in shared catalogs.
 - [x] Test default prices, persistence, and the customer view (temporary test admin and unsigned customer).
+- [ ] Replace PS3 and Xbox 360 with the uploaded title lists (covers, details, sizes).
