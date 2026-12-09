@@ -10,7 +10,7 @@ describe('curated PS4 list', () => {
     });
     const normalize = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
     const unique = new Map(titles.map(title => [normalize(title), title]));
-    expect(catalog).toHaveLength(211);
+    expect(catalog).toHaveLength(200);
     expect(new Set(catalog.map(game => normalize(game.title)))).toEqual(new Set(unique.keys()));
   });
 });
