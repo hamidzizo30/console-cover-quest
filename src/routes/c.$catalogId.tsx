@@ -802,45 +802,72 @@ function SharedCatalogPage() {
               </StatusBanner>
             </div>
           )}
-          <div className="rounded-2xl border bg-background p-4">
-            <p className="text-sm font-semibold">
-              {cart.length} selected {cart.length === 1 ? "game" : "games"}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Estimated storage needed:{" "}
-              <span className="font-semibold text-foreground">{formatSize(totalSize(cart))}</span>
-            </p>
-            <p className="mt-1 text-sm font-semibold text-primary">Total price: {formatPrice(totalPrice(cart))}</p>
-            <ul className="mt-2 max-h-40 space-y-1 overflow-y-auto text-sm text-muted-foreground">
-              {cart.map((item) => (
-                <li
-                  key={`${item.consoleId}:${item.title}`}
-                  className="flex items-center justify-between gap-2"
-                >
-                  <span className="truncate">{item.title}</span>
-                  <span className="shrink-0 text-xs">{formatPrice(item.price ?? 0)}</span>
-                  {item.size != null && (
-                    <span className="ml-auto shrink-0 text-xs">{formatSize(item.size)}</span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setCart((current) =>
-                        current.filter(
-                          (entry) =>
-                            `${entry.consoleId}:${entry.title}` !==
-                            `${item.consoleId}:${item.title}`,
-                        ),
-                      )
-                    }
-                    className="shrink-0 text-destructive"
-                    aria-label={`Remove ${item.title}`}
-                  >
-                    <X className="size-4" />
-                  </button>
-                </li>
-              ))}
-            </ul>
+          <div className="overflow-hidden rounded-xl border bg-background">
+            <div className="flex items-center justify-between border-b bg-secondary/60 px-3 py-2">
+              <p className="text-sm font-semibold">
+                {cart.length} selected {cart.length === 1 ? "game" : "games"}
+              </p>
+            </div>
+            <div className="max-h-[45vh] overflow-y-auto">
+              <table className="w-full table-fixed text-sm">
+                <thead className="sticky top-0 bg-background text-[11px] uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b">
+                    <th className="px-3 py-2 text-left font-semibold">Game</th>
+                    <th className="w-[72px] px-1 py-2 text-right font-semibold">Storage</th>
+                    <th className="w-[76px] px-1 py-2 text-right font-semibold">Price</th>
+                    <th className="w-9" aria-label="Remove" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {cart.map((item) => (
+                    <tr key={`${item.consoleId}:${item.title}`} className="border-b last:border-b-0 odd:bg-muted/30">
+                      <td className="px-3 py-2">
+                        <p className="truncate font-medium">{item.title}</p>
+                        <p className="text-[11px] uppercase text-muted-foreground">{item.consoleId}</p>
+                      </td>
+                      <td className="px-1 py-2 text-right tabular-nums text-muted-foreground">
+                        {item.size != null ? formatSize(item.size) : "—"}
+                      </td>
+                      <td className="px-1 py-2 text-right font-medium tabular-nums">
+                        {formatPrice(item.price ?? 0)}
+                      </td>
+                      <td className="pr-2 text-right">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCart((current) =>
+                              current.filter(
+                                (entry) =>
+                                  `${entry.consoleId}:${entry.title}` !==
+                                  `${item.consoleId}:${item.title}`,
+                              ),
+                            )
+                          }
+                          className="grid size-7 place-items-center rounded-full text-destructive hover:bg-destructive/10"
+                          aria-label={`Remove ${item.title}`}
+                        >
+                          <X className="size-4" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <table className="w-full table-fixed border-t-2 bg-brand-soft text-sm">
+              <tbody>
+                <tr>
+                  <td className="px-3 py-2.5 font-display font-bold">Total</td>
+                  <td className="w-[72px] px-1 py-2.5 text-right font-semibold tabular-nums">
+                    {formatSize(totalSize(cart))}
+                  </td>
+                  <td className="w-[76px] px-1 py-2.5 text-right font-bold tabular-nums text-primary">
+                    {formatPrice(totalPrice(cart))}
+                  </td>
+                  <td className="w-9" />
+                </tr>
+              </tbody>
+            </table>
           </div>
           <form
             className="mt-4 space-y-4"
