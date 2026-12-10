@@ -12,3 +12,8 @@
 - [x] Add per-admin editable storage sizes and prices, visible in shared catalogs.
 - [x] Test default prices, persistence, and the customer view (temporary test admin and unsigned customer).
 - [x] Replace PS3 and Xbox 360 with the uploaded title lists (covers, details, sizes).
+
+## Cover corrections
+- [ ] Correct the identified mismatched covers and fill missing covers without changing titles, storage, or prices.
+- [ ] Replace PES 2027 Monster Patch artwork with the newly uploaded image.
+- [ ] Verify corrected artwork in the catalog and run catalog regression tests.
