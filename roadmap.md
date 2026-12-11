@@ -14,6 +14,6 @@
 - [x] Replace PS3 and Xbox 360 with the uploaded title lists (covers, details, sizes).
 
 ## Cover corrections
-- [ ] Correct the identified mismatched covers and fill missing covers without changing titles, storage, or prices.
-- [ ] Replace PES 2027 Monster Patch artwork with the newly uploaded image.
-- [ ] Verify corrected artwork in the catalog and run catalog regression tests.
+- [x] Correct the identified mismatched covers and fill missing covers without changing titles, storage, or prices.
+- [x] Replace PES 2027 Monster Patch artwork with the newly uploaded image in `public/covers` for Vercel hosting.
+- [x] Verify corrected artwork in the catalog and run catalog regression tests.
