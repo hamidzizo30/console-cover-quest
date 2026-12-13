@@ -41,7 +41,6 @@ import { Button } from '@/components/ui/button';
 import { GameValueEditor } from '@/components/game-value-editor';
 import { applyGameValues, formatPrice, readLocalOverrides, type GameOverride } from '@/lib/game-values';
 import {
-  AgeFilter,
   BrandLockup,
   Chip,
   EmptyState,
@@ -1067,12 +1066,6 @@ function AdminDashboardPage() {
                     {genre}
                   </Chip>
                 ))}
-              </div>
-              <div className="mt-3">
-                <AgeFilter
-                  value={filters.maxAge}
-                  onChange={(maxAge) => updateFilters({ maxAge })}
-                />
               </div>
             </div>
 
