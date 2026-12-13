@@ -1,7 +1,7 @@
 import { CONSOLE_IDS, isConsoleId, type ConsoleId, type Game } from './consoles';
 import type { CartItem, HiddenMap } from './types';
 
-export const DEFAULT_PRICES: Record<ConsoleId, number> = { ps2: 100, ps3: 200, xbox360: 200, ps4: 300, ps5: 800 };
+export const DEFAULT_PRICES: Record<ConsoleId, number> = { ps2: 100, ps3: 200, xbox360: 200, ps4: 300, ps5: 500 };
 export type GameOverride = { consoleId: ConsoleId; gameKey: string; size: number; price: number };
 export function validGameValues(size: number, price: number): boolean {
   return Number.isFinite(size) && size > 0 && size <= 10000 && Number.isInteger(price) && price >= 0 && price <= 10000000;
