@@ -19,6 +19,7 @@ import {
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import {
+  AgeFilter,
   BrandLockup,
   CartBar,
   Chip,
@@ -562,6 +563,12 @@ function SharedCatalogPage() {
                     {genre}
                   </Chip>
                 ))}
+              </div>
+              <div className="mt-3">
+                <AgeFilter
+                  value={filters.maxAge}
+                  onChange={(maxAge) => updateFilters({ maxAge })}
+                />
               </div>
             </div>
 

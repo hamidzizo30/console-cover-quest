@@ -97,6 +97,32 @@ export function Chip({
   );
 }
 
+export function AgeFilter({
+  value,
+  onChange,
+}: {
+  value: number | null;
+  onChange: (value: number | null) => void;
+}) {
+  return (
+    <div role="group" aria-label="Filter by age">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        Age rating
+      </p>
+      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        <Chip active={value == null} onClick={() => onChange(null)}>
+          All ages
+        </Chip>
+        {[3, 10, 18, 21].map((age) => (
+          <Chip key={age} active={value === age} onClick={() => onChange(age)}>
+            +{age}
+          </Chip>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function StatusBanner({
   tone = "info",
   children,

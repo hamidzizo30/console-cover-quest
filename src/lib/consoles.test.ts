@@ -17,7 +17,13 @@ describe("filterGames", () => {
     ]);
   });
   it("age limit keeps only games rated at or under it", () => {
-    expect(filterGames(games, { ...base, maxAge: 12 }).map((g) => g.title)).toEqual(["Beta"]);
+    expect(filterGames(games, { ...base, maxAge: 10 }).map((g) => g.title)).toEqual(["Beta"]);
+  });
+  it("the highest age limit keeps rated games but excludes games without an age rating", () => {
+    expect(filterGames(games, { ...base, maxAge: 21 }).map((g) => g.title)).toEqual([
+      "Alpha",
+      "Beta",
+    ]);
   });
   it("newest first", () => {
     expect(filterGames(games, { ...base, sort: "newest" })[0]?.title).toBe("Beta");
