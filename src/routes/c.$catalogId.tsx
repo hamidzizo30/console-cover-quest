@@ -39,6 +39,8 @@ import {
   formatDateTime,
   formatSize,
   totalSize,
+  totalTransferMinutes,
+  formatTransferTime,
   getConsole,
   isConsoleId,
   type ConsoleId,
@@ -868,6 +870,18 @@ function SharedCatalogPage() {
                 </tr>
               </tbody>
             </table>
+            <div className="border-t bg-brand-soft px-3 py-3">
+              <div className="flex items-center justify-between gap-3 text-sm">
+                <span className="font-semibold">Estimated time</span>
+                <span className="shrink-0 font-bold tabular-nums text-primary">
+                  {formatTransferTime(totalTransferMinutes(cart))}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Based on game storage and console type. Actual time may vary.
+                {cart.some(item => item.size == null) && " Games without storage sizes are not included."}
+              </p>
+            </div>
           </div>
           <form
             className="mt-4 space-y-4"

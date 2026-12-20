@@ -143,3 +143,29 @@ export function formatSize(gb: number): string {
 export function totalSize(items: ReadonlyArray<{ size?: number }>): number {
   return Math.round(items.reduce((sum, item) => sum + (item.size ?? 0), 0) * 10) / 10;
 }
+
+/** Minutes per GB, using the shop's console-specific transfer rates. */
+const MINUTES_PER_GB: Record<ConsoleId, number> = {
+  ps5: 0.3,
+  ps4: 0.6,
+  ps3: 0.9,
+  xbox360: 0.9,
+  ps2: 12,
+};
+
+export function totalTransferMinutes(
+  items: ReadonlyArray<{ consoleId: ConsoleId; size?: number }>,
+): number {
+  return Math.ceil(items.reduce((sum, item) => {
+    const size = item.size;
+    return sum + (size != null && Number.isFinite(size) && size > 0
+      ? size * MINUTES_PER_GB[item.consoleId]
+      : 0);
+  }, 0));
+}
+
+export function formatTransferTime(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const remainder = minutes % 60;
+  return hours === 0 ? `${remainder} min` : `${hours} hr${remainder ? ` ${remainder} min` : ''}`;
+}
